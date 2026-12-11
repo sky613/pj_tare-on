@@ -1,0 +1,7 @@
+{
+  "wood": { "id": "sprout", "name": "새싹이", "keywords": ["성장", "호기심", "창의성"] },
+  "fire": { "id": "ember", "name": "불씨", "keywords": ["열정", "활력", "표현"] },
+  "earth": { "id": "pebble", "name": "몽돌", "keywords": ["안정", "포용", "신뢰"] },
+  "metal": { "id": "crystal", "name": "결정", "keywords": ["질서", "집중", "결단"] },
+  "water": { "id": "dew", "name": "이슬", "keywords": ["유연함", "지혜", "감수성"] }
+}

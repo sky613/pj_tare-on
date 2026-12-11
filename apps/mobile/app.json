@@ -1,0 +1,12 @@
+{
+  "expo": {
+    "name": "타래온",
+    "slug": "tareon",
+    "scheme": "tareon",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "android": { "package": "app.tareon.mobile" },
+    "plugins": ["expo-router", "expo-dev-client"]
+  }
+}
