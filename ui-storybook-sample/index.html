@@ -1,0 +1,1139 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>타래온 시안 스토리북</title>
+<style>
+/* ───────────────────────── 토큰: 공통 스케일과 스토리북 외곽 ───────────────────────── */
+:root{
+  --shell-bg:#E4E6EA; --shell-surface:#FFFFFF; --shell-ink:#22262E; --shell-muted:#5B6170; --shell-line:#C9CDD5;
+  --shell-focus:#2F5BD3; --shell-active:#22262E; --shell-active-ink:#FFFFFF;
+
+  --font-sans:"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
+  --font-rounded:ui-rounded,"SF Pro Rounded","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
+  --font-serif:"Noto Serif KR","AppleMyungjo","Nanum Myeongjo","Batang",serif;
+
+  --sp-0:0; --sp-half:2px; --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:20px; --sp-6:24px; --sp-7:32px; --sp-8:40px; --sp-9:56px;
+  --fs-xs:12px; --fs-sm:14px; --fs-md:16px; --fs-lg:19px; --fs-xl:24px; --fs-2xl:30px; --fs-3xl:40px;
+  --lh-tight:1.2; --lh-body:1.55; --lh-loose:1.75;
+  --fw-regular:400; --fw-medium:500; --fw-bold:700; --fw-black:800;
+  --line:1px; --line-thick:2px; --line-heavy:3px;
+  --full:100%; --half:50%; --one:1; --one-fr:1fr; --dim:.45; --faint:.28; --scale-0:0; --scale-1:1;
+  --z-base:1; --z-raise:2; --z-top:10;
+  --r-shell:10px; --r-shell-in:7px; --r-pill:999px; --r-round:50%;
+  --sh-seg:0 1px 2px rgba(34,38,46,.18); --sh-phone:0 30px 60px -24px rgba(20,24,32,.45);
+  --phone-w:390px; --phone-h:844px; --phone-r:46px; --phone-bezel:10px;
+  --panel-w:320px; --control-h:44px; --control-h-lg:52px; --toggle-label:76px;
+  --dur-fast:120ms; --dur:260ms; --dur-hold:1200ms; --dur-loop:1400ms; --ease:cubic-bezier(.2,.7,.2,1);
+
+  /* 친구 형태: 오행별 외곽선 */
+  --shape-wood:60% 40% 50% 50% / 70% 70% 30% 30%;
+  --shape-fire:50% 0 50% 50%;
+  --shape-earth:46% 46% 42% 42% / 40% 40% 60% 60%;
+  --shape-metal:24%;
+  --shape-water:0 50% 50% 50%;
+  --cr-sm:44px; --cr-eye-sm:6px; --cr-eye-gap-sm:9px;
+}
+@media (max-width:440px){ :root{ --phone-bezel:0px; --phone-r:0px; --phone-w:100vw; } }
+
+/* ───────────────────────── 시안 A: 기운 측정소 ───────────────────────── */
+.d-a{
+  --bg:#D3E2D8; --surface:#ECF3EE; --ink:#15302A; --muted:#4C675D; --accent:#8E6E2C; --accent-ink:#FFFFFF;
+  --rule:#A7C0B3; --danger:#A3362A; --danger-bg:#F2DAD4; --ok:#2E6B4E;
+  --el-wood:#3E7D5A; --el-fire:#C2513A; --el-earth:#B08A3E; --el-metal:#7E8A92; --el-water:#2F5E8C;
+  --font-display:var(--font-sans); --font-body:var(--font-sans); --focus:var(--accent);
+  --r-sm:6px; --r-md:14px; --r-lg:26px;
+  --sh-raised:inset 0 2px 0 rgba(255,255,255,.65),0 2px 0 rgba(21,48,42,.28);
+  --sh-inset:inset 0 2px 8px rgba(21,48,42,.22);
+  --sh-float:0 12px 24px -14px rgba(21,48,42,.5);
+  --gauge-w:300px; --gauge-h:156px; --needle-h:88px; --needle-w:4px; --hub:20px; --sector-step:36deg; --label-r:122px;
+  --wheel-cols:1.35fr 1fr 1fr 1.15fr; --wheel-arrow:28px; --wheel-cell:22px;
+  --switch-w:52px; --switch-h:30px; --knob:24px; --lever-h:64px; --window:120px;
+  --cr-size:80px; --cr-eye:9px; --cr-eye-gap:16px; --cr-eye-color:var(--ink);
+  --ring-danger:0 0 0 2px var(--danger);
+  --hatch:repeating-linear-gradient(-45deg,var(--danger-bg) 0 8px,var(--surface) 8px 16px);
+}
+/* ───────────────────────── 시안 B: 알의 질문 ───────────────────────── */
+.d-b{
+  --bg:#DCE7F4; --surface:#F6F9FD; --ink:#1F2A44; --muted:#56627D; --accent:#F2C230; --accent-ink:#1F2A44;
+  --rule:#B8C7DD; --danger:#B4233C; --danger-bg:#F9DEE3; --ok:#2E7D5B;
+  --el-wood:#5FA872; --el-fire:#EE7F62; --el-earth:#DDB042; --el-metal:#A9B4C2; --el-water:#5F8FD1;
+  --font-display:var(--font-rounded); --font-body:var(--font-rounded); --focus:var(--ink);
+  --r-sm:12px; --r-md:20px; --r-lg:30px;
+  --sh-key:0 3px 0 #B8C7DD; --sh-key-press:0 1px 0 #B8C7DD; --sh-float:0 16px 30px -18px rgba(31,42,68,.55);
+  --egg-w:96px; --egg-h:120px; --egg-big-w:168px; --egg-big-h:212px;
+  --egg-shape:50% 50% 50% 50% / 60% 60% 40% 40%; --egg-shell:#FFFDF5;
+  --cup-shape:0 0 50% 50% / 0 0 100% 100%; --cup-h:44px; --cup-overlap:-30px;
+  --crack-w:22%; --crack-h:3px;
+  --crack-1-x:24%; --crack-1-y:30%; --crack-1-r:-24deg;
+  --crack-2-x:54%; --crack-2-y:42%; --crack-2-r:18deg;
+  --crack-3-x:20%; --crack-3-y:56%; --crack-3-r:32deg;
+  --crack-4-x:52%; --crack-4-y:66%; --crack-4-r:-20deg;
+  --crack-5-x:36%; --crack-5-y:80%; --crack-5-r:8deg;
+  --wobble:5deg; --tail-rotate:45deg; --key-h:54px; --key-cols:repeat(3,1fr); --chip-cols:repeat(3,1fr);
+  --cr-size:112px; --cr-eye:12px; --cr-eye-gap:22px; --cr-eye-color:var(--ink);
+}
+/* ───────────────────────── 시안 C: 다섯 친구 지도 ───────────────────────── */
+.d-c{
+  --bg:#EEF1F7; --surface:#FFFFFF; --ink:#1B2340; --muted:#59618A; --accent:#E0457B; --accent-ink:#FFFFFF; --accent-2:#2F5BD3;
+  --rule:#C6CCE0; --danger:#C2264F; --danger-bg:#FBE1E9; --ok:#1F8A5B;
+  --el-wood:#2E9E6B; --el-fire:#E0457B; --el-earth:#E8A33D; --el-metal:#8C93A6; --el-water:#2F5BD3;
+  --font-display:var(--font-serif); --font-body:var(--font-sans); --focus:var(--accent-2);
+  --r-sm:2px; --r-md:6px; --r-lg:22px;
+  --sh-sheet:0 -18px 40px -22px rgba(27,35,64,.55); --sh-offset:4px 4px 0 var(--accent-2); --sh-offset-ink:4px 4px 0 var(--ink);
+  --scrim:rgba(27,35,64,.38); --blend:multiply;
+  --map-size:300px; --node:56px; --line-stroke:.7; --dash:3 3; --dash-shift:-12; --check:20px;
+  --pos-wood-x:50%; --pos-wood-y:10%; --pos-fire-x:90%; --pos-fire-y:40%; --pos-earth-x:75%; --pos-earth-y:88%;
+  --pos-metal-x:25%; --pos-metal-y:88%; --pos-water-x:10%; --pos-water-y:40%;
+  --cr-size:84px; --cr-eye:9px; --cr-eye-gap:16px; --cr-eye-color:var(--ink);
+}
+@media (prefers-reduced-motion:reduce){ :root{ --dur-fast:0ms; --dur:0ms; } .anim{ animation:none !important; } }
+
+/* ───────────────────────── 스토리북 외곽 ───────────────────────── */
+*{box-sizing:border-box}
+body{margin:var(--sp-0);background:var(--shell-bg);color:var(--shell-ink);font-family:var(--font-sans);font-size:var(--fs-sm);line-height:var(--lh-body)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:var(--line-thick) solid var(--focus,var(--shell-focus));outline-offset:var(--sp-half)}
+.sr-only{position:absolute;width:var(--line);height:var(--line);overflow:hidden;clip-path:inset(var(--half));white-space:nowrap}
+.sb-top{position:sticky;top:var(--sp-0);z-index:var(--z-top);display:flex;flex-wrap:wrap;gap:var(--sp-3);align-items:center;justify-content:space-between;padding:var(--sp-3) var(--sp-5);background:var(--shell-surface);border-bottom:var(--line) solid var(--shell-line)}
+.sb-title{font-weight:var(--fw-bold);font-size:var(--fs-md);margin:var(--sp-0)}
+.sb-controls{display:flex;flex-wrap:wrap;gap:var(--sp-3)}
+.seg{display:inline-flex;flex-wrap:wrap;border:var(--line) solid var(--shell-line);border-radius:var(--r-shell);padding:var(--sp-half);gap:var(--sp-half);background:var(--shell-bg)}
+.seg button{border:var(--sp-0);background:transparent;padding:var(--sp-1) var(--sp-3);border-radius:var(--r-shell-in);min-height:var(--control-h)}
+.seg button[aria-pressed="true"]{background:var(--shell-surface);box-shadow:var(--sh-seg);font-weight:var(--fw-bold)}
+.sb-main{display:grid;grid-template-columns:var(--panel-w) auto;justify-content:center;align-items:start;gap:var(--sp-7);padding:var(--sp-7) var(--sp-5)}
+@media (max-width:780px){ .sb-main{grid-template-columns:var(--full);justify-items:center;padding:var(--sp-5) var(--sp-0)} .sb-panel{order:2;width:var(--full);padding:var(--sp-0) var(--sp-4)} }
+.sb-panel{display:flex;flex-direction:column;gap:var(--sp-4)}
+.sb-card{background:var(--shell-surface);border-radius:var(--r-shell);padding:var(--sp-4);border:var(--line) solid var(--shell-line);display:flex;flex-direction:column;gap:var(--sp-2)}
+.sb-card h2{font-size:var(--fs-sm);margin:var(--sp-0)}
+.sb-card p{margin:var(--sp-0);color:var(--shell-muted)}
+.sb-gap{margin-top:var(--sp-3) !important}
+.sb-list{display:flex;flex-direction:column;gap:var(--sp-half)}
+.sb-list button{text-align:left;border:var(--sp-0);background:transparent;border-radius:var(--r-shell-in);padding:var(--sp-2) var(--sp-3)}
+.sb-list button:hover{background:var(--shell-bg)}
+.sb-list button[aria-pressed="true"]{background:var(--shell-active);color:var(--shell-active-ink)}
+.sb-toggle{display:grid;grid-template-columns:var(--toggle-label) var(--one-fr);align-items:center;gap:var(--sp-2)}
+.sb-toggle .seg button{min-height:var(--sp-7);font-size:var(--fs-xs)}
+.phone{box-sizing:content-box;width:var(--phone-w);height:var(--phone-h);border-radius:var(--phone-r);border:var(--phone-bezel) solid var(--shell-ink);box-shadow:var(--sh-phone);overflow:hidden;position:relative;background:var(--bg);color:var(--ink)}
+.screen{height:var(--full);overflow-y:auto;position:relative}
+.screen p,.screen h2,.screen h3{margin:var(--sp-0)}
+
+/* ───────────────────────── 공통 부품: 친구 ───────────────────────── */
+.creature{width:var(--cr-size);height:var(--cr-size);background:var(--mk);border-radius:var(--cr-shape);display:inline-flex;justify-content:center;align-items:center;gap:var(--cr-eye-gap);flex:none}
+.creature i{width:var(--cr-eye);height:var(--cr-eye);border-radius:var(--r-round);background:var(--cr-eye-color)}
+.creature.sm{--cr-size:var(--cr-sm);--cr-eye:var(--cr-eye-sm);--cr-eye-gap:var(--cr-eye-gap-sm)}
+.creature.is-unknown{background:transparent;border:var(--line-thick) dashed var(--muted);border-radius:var(--r-round)}
+.el-wood{--mk:var(--el-wood);--cr-shape:var(--shape-wood)}
+.el-fire{--mk:var(--el-fire);--cr-shape:var(--shape-fire)}
+.el-earth{--mk:var(--el-earth);--cr-shape:var(--shape-earth)}
+.el-metal{--mk:var(--el-metal);--cr-shape:var(--shape-metal)}
+.el-water{--mk:var(--el-water);--cr-shape:var(--shape-water)}
+
+/* ───────────────────────── 갤러리 표본 ───────────────────────── */
+.spec{min-height:var(--full);padding:var(--sp-6) var(--sp-5);background:var(--bg);font-family:var(--font-body);display:flex;flex-direction:column;gap:var(--sp-4)}
+.spec-cap{font-family:var(--font-display);font-size:var(--fs-xl);font-weight:var(--fw-bold)}
+.spec-note{color:var(--muted);font-size:var(--fs-sm)}
+.spec-row{display:flex;flex-wrap:wrap;gap:var(--sp-4);align-items:flex-end;justify-content:center}
+.spec-item{display:flex;flex-direction:column;align-items:center;gap:var(--sp-1);font-size:var(--fs-xs);color:var(--muted)}
+.spec-stack{display:flex;flex-direction:column;gap:var(--sp-4)}
+
+/* ───────────────────────── A 구성 요소 ───────────────────────── */
+.a-root{min-height:var(--full);padding:var(--sp-5) var(--sp-5) var(--sp-7);display:flex;flex-direction:column;gap:var(--sp-4);font-family:var(--font-body)}
+.a-plate{display:flex;justify-content:space-between;align-items:center;padding:var(--sp-2) var(--sp-3);border-radius:var(--r-sm);background:var(--surface);box-shadow:var(--sh-raised);font-size:var(--fs-sm);font-weight:var(--fw-black)}
+.a-lamp{display:inline-flex;align-items:center;gap:var(--sp-2);font-weight:var(--fw-medium);color:var(--muted)}
+.a-lamp::before{content:"";width:var(--sp-3);height:var(--sp-3);border-radius:var(--r-round);background:var(--ok);box-shadow:var(--sh-inset)}
+.a-lamp[data-state="busy"]::before{background:var(--accent)}
+.a-lamp[data-state="down"]::before{background:var(--danger)}
+.a-gauge{position:relative;width:var(--gauge-w);height:var(--gauge-h);margin:var(--sp-2) auto var(--sp-0)}
+.a-arc{position:absolute;inset:var(--sp-0);border:var(--line-heavy) solid var(--ink);border-bottom:none;border-radius:var(--gauge-w) var(--gauge-w) var(--sp-0) var(--sp-0);background:var(--surface);box-shadow:var(--sh-inset)}
+.a-mark{position:absolute;left:var(--half);bottom:var(--sp-0);width:var(--sp-0);height:var(--sp-0);transform:rotate(calc((var(--i) - 2) * var(--sector-step))) translateY(calc(var(--label-r) * -1)) rotate(calc((var(--i) - 2) * var(--sector-step) * -1))}
+.a-mark > span{position:absolute;transform:translate(calc(var(--half) * -1),calc(var(--half) * -1));display:flex;flex-direction:column;align-items:center;gap:var(--sp-half);font-size:var(--fs-xs);font-weight:var(--fw-bold);white-space:nowrap;color:var(--muted)}
+.a-mark i{width:var(--sp-3);height:var(--sp-3);border-radius:var(--r-round);background:var(--mk)}
+.a-mark.is-on > span{color:var(--ink)}
+.a-mark.is-on i{box-shadow:var(--sp-0) var(--sp-0) var(--sp-0) var(--line-heavy) var(--surface),var(--sp-0) var(--sp-0) var(--sp-0) calc(var(--line-heavy) * 2) var(--mk)}
+.a-needle{position:absolute;left:var(--half);bottom:var(--sp-0);width:var(--needle-w);height:var(--needle-h);margin-left:calc(var(--needle-w) / -2);background:var(--danger);border-radius:var(--r-pill);transform-origin:bottom center;transform:rotate(calc((var(--pos) - 2) * var(--sector-step)));transition:transform var(--dur) var(--ease);z-index:var(--z-raise)}
+.a-needle.is-idle{opacity:var(--dim)}
+.a-needle.is-busy{animation:a-sweep var(--dur-loop) var(--ease) infinite alternate}
+@keyframes a-sweep{from{transform:rotate(calc(var(--sector-step) * -2))}to{transform:rotate(calc(var(--sector-step) * 2))}}
+.a-hub{position:absolute;left:var(--half);bottom:calc(var(--hub) / -2);width:var(--hub);height:var(--hub);margin-left:calc(var(--hub) / -2);border-radius:var(--r-round);background:var(--ink);z-index:var(--z-top)}
+.a-window{display:flex;gap:var(--sp-4);align-items:center;padding:var(--sp-3);background:var(--surface);border-radius:var(--r-md);box-shadow:var(--sh-inset)}
+.a-port{width:var(--window);height:var(--window);flex:none;border-radius:var(--r-round);display:grid;place-items:center;background:var(--bg);border:var(--line-heavy) solid var(--ink)}
+.a-read{display:flex;flex-direction:column;gap:var(--sp-1)}
+.a-read-k{font-size:var(--fs-xs);color:var(--muted)}
+.a-read-v{font-size:var(--fs-xl);font-weight:var(--fw-black);line-height:var(--lh-tight)}
+.a-read-s{font-size:var(--fs-sm);color:var(--muted)}
+.a-tags{display:flex;flex-wrap:wrap;gap:var(--sp-1)}
+.a-tags span{font-size:var(--fs-xs);border:var(--line) solid var(--rule);border-radius:var(--r-sm);padding:var(--sp-half) var(--sp-2)}
+.a-wheels{display:grid;grid-template-columns:var(--wheel-cols);gap:var(--sp-2)}
+.a-wheel{display:flex;flex-direction:column;align-items:center;background:var(--surface);border-radius:var(--r-md);box-shadow:var(--sh-inset);padding:var(--sp-1) var(--sp-0) var(--sp-2)}
+.a-wheel.is-invalid{box-shadow:var(--sh-inset),var(--ring-danger)}
+.a-wheel button{border:none;background:transparent;width:var(--full);height:var(--wheel-arrow);color:var(--muted);font-size:var(--fs-xs)}
+.a-wheel .ghost{font-size:var(--fs-xs);color:var(--muted);opacity:var(--dim);height:var(--wheel-cell);font-variant-numeric:tabular-nums}
+.a-wheel .cur{font-size:var(--fs-xl);font-weight:var(--fw-black);font-variant-numeric:tabular-nums;line-height:var(--lh-tight)}
+.a-wheel-label{font-size:var(--fs-xs);color:var(--muted);font-weight:var(--fw-bold)}
+.a-consent{display:flex;gap:var(--sp-3);align-items:flex-start;padding:var(--sp-3);border-radius:var(--r-md);background:var(--surface);box-shadow:var(--sh-raised)}
+.a-consent.is-invalid{box-shadow:var(--sh-raised),var(--ring-danger)}
+.a-consent p{font-size:var(--fs-sm)}
+.a-consent small{display:block;color:var(--muted);font-size:var(--fs-xs)}
+.a-switch{flex:none;width:var(--switch-w);height:var(--switch-h);border-radius:var(--r-pill);border:none;background:var(--rule);position:relative;box-shadow:var(--sh-inset)}
+.a-switch::after{content:"";position:absolute;top:calc((var(--switch-h) - var(--knob)) / 2);left:calc((var(--switch-h) - var(--knob)) / 2);width:var(--knob);height:var(--knob);border-radius:var(--r-round);background:var(--surface);box-shadow:var(--sh-raised);transition:left var(--dur-fast) var(--ease)}
+.a-switch[aria-checked="true"]{background:var(--ok)}
+.a-switch[aria-checked="true"]::after{left:calc(var(--switch-w) - var(--knob) - (var(--switch-h) - var(--knob)) / 2)}
+.a-lever{min-height:var(--lever-h);border:none;border-radius:var(--r-md);background:var(--ink);color:var(--surface);font-size:var(--fs-lg);font-weight:var(--fw-black);box-shadow:var(--sh-float)}
+.a-lever:active{transform:translateY(var(--sp-half))}
+.a-lever:disabled{opacity:var(--dim);cursor:default}
+.a-line{background:transparent;border:var(--line-thick) solid var(--ink);color:var(--ink);border-radius:var(--r-md);min-height:var(--control-h);padding:var(--sp-2) var(--sp-4);font-weight:var(--fw-bold)}
+.a-line.danger{border-color:var(--danger);color:var(--danger)}
+.a-strip{display:flex;justify-content:space-between;align-items:center;gap:var(--sp-2);padding:var(--sp-2) var(--sp-0);border-top:var(--line) solid var(--rule);border-bottom:var(--line) solid var(--rule);font-size:var(--fs-sm)}
+.a-strip button{border:none;background:transparent;color:var(--accent);font-weight:var(--fw-bold);padding:var(--sp-2)}
+.a-warn{border-radius:var(--r-sm);background:var(--hatch);padding:var(--sp-2);border:var(--line-thick) solid var(--danger)}
+.a-warn.ok{background:var(--surface);border-color:var(--ok)}
+.a-warn-in{background:var(--surface);padding:var(--sp-3);border-radius:var(--r-sm);display:flex;flex-direction:column;gap:var(--sp-2)}
+.a-warn strong{color:var(--danger);font-size:var(--fs-md)}
+.a-warn.ok strong{color:var(--ok)}
+.a-warn p{font-size:var(--fs-sm)}
+.a-actions{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
+
+/* ───────────────────────── B 구성 요소 ───────────────────────── */
+.b-root{min-height:var(--full);display:flex;flex-direction:column;gap:var(--sp-4);padding:var(--sp-4) var(--sp-6) var(--sp-6);font-family:var(--font-body)}
+.b-top{display:flex;justify-content:space-between;align-items:center;min-height:var(--control-h)}
+.b-back{border:none;background:transparent;font-weight:var(--fw-bold);color:var(--muted);padding:var(--sp-2) var(--sp-0)}
+.b-count{font-size:var(--fs-xs);color:var(--muted);font-weight:var(--fw-bold)}
+.b-egg{position:relative;width:var(--egg-w);height:var(--egg-h);margin:var(--sp-0) auto;border-radius:var(--egg-shape);background:var(--egg-shell);box-shadow:var(--sh-float);flex:none}
+.b-egg i{position:absolute;width:var(--crack-w);height:var(--crack-h);background:var(--ink);border-radius:var(--r-pill);z-index:var(--z-raise)}
+.b-egg i:nth-of-type(1){left:var(--crack-1-x);top:var(--crack-1-y);transform:rotate(var(--crack-1-r))}
+.b-egg i:nth-of-type(2){left:var(--crack-2-x);top:var(--crack-2-y);transform:rotate(var(--crack-2-r))}
+.b-egg i:nth-of-type(3){left:var(--crack-3-x);top:var(--crack-3-y);transform:rotate(var(--crack-3-r))}
+.b-egg i:nth-of-type(4){left:var(--crack-4-x);top:var(--crack-4-y);transform:rotate(var(--crack-4-r))}
+.b-egg i:nth-of-type(5){left:var(--crack-5-x);top:var(--crack-5-y);transform:rotate(var(--crack-5-r))}
+.b-egg.is-busy{animation:b-wobble var(--dur-loop) var(--ease) infinite alternate}
+@keyframes b-wobble{from{transform:rotate(calc(var(--wobble) * -1))}to{transform:rotate(var(--wobble))}}
+.b-hatch{--egg-w:var(--egg-big-w);--egg-h:var(--egg-big-h);border:none;padding:var(--sp-0);overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+.b-hatch::before{content:"";position:absolute;inset:var(--sp-0);background:var(--accent);transform:scaleY(var(--scale-0));transform-origin:bottom;transition:transform var(--dur-fast) linear}
+.b-hatch.is-holding::before{transform:scaleY(var(--scale-1));transition:transform var(--dur-hold) linear}
+.b-hatch:disabled{cursor:default}
+.b-hatch-label{text-align:center;color:var(--muted);font-size:var(--fs-sm);font-weight:var(--fw-bold)}
+.b-born{display:flex;flex-direction:column;align-items:center}
+.b-born .creature{position:relative;z-index:var(--z-raise)}
+.b-cup{width:var(--egg-big-w);height:var(--cup-h);margin-top:var(--cup-overlap);background:var(--egg-shell);border-radius:var(--cup-shape);box-shadow:var(--sh-float)}
+.b-q{font-family:var(--font-display);font-size:var(--fs-2xl);font-weight:var(--fw-black);line-height:var(--lh-tight)}
+.b-sub{color:var(--muted);font-size:var(--fs-md);margin-top:var(--sp-2) !important}
+.b-bottom{margin-top:auto;display:flex;flex-direction:column;gap:var(--sp-3)}
+.b-btn{min-height:var(--key-h);border:none;border-radius:var(--r-pill);background:var(--accent);color:var(--accent-ink);font-size:var(--fs-lg);font-weight:var(--fw-black);box-shadow:var(--sh-key)}
+.b-btn:active{box-shadow:var(--sh-key-press);transform:translateY(var(--sp-half))}
+.b-btn:disabled{opacity:var(--dim);cursor:default}
+.b-btn.plain{background:transparent;box-shadow:none;color:var(--ink);text-decoration:underline;min-height:var(--control-h);font-size:var(--fs-md)}
+.b-btn.plain.danger{color:var(--danger)}
+.b-date{display:flex;align-items:baseline;flex-wrap:wrap;gap:var(--sp-1);font-size:var(--fs-2xl);font-weight:var(--fw-black);font-variant-numeric:tabular-nums}
+.b-date small{font-size:var(--fs-md);color:var(--muted);margin-right:var(--sp-2)}
+.b-date .b-ph{color:var(--rule)}
+.b-date.is-invalid{color:var(--danger)}
+.b-keys{display:grid;grid-template-columns:var(--key-cols);gap:var(--sp-2)}
+.b-key{height:var(--key-h);border:none;border-radius:var(--r-md);background:var(--surface);font-size:var(--fs-xl);font-weight:var(--fw-bold);box-shadow:var(--sh-key)}
+.b-key:active{box-shadow:var(--sh-key-press);transform:translateY(var(--sp-half))}
+.b-key.fn{font-size:var(--fs-sm);color:var(--muted)}
+.b-chips{display:grid;grid-template-columns:var(--chip-cols);gap:var(--sp-2)}
+.b-chip{padding:var(--sp-2);border-radius:var(--r-sm);border:var(--line-thick) solid var(--rule);background:var(--surface);text-align:left;display:flex;flex-direction:column;font-weight:var(--fw-bold)}
+.b-chip small{font-size:var(--fs-xs);color:var(--muted);font-weight:var(--fw-regular)}
+.b-chip[aria-pressed="true"]{border-color:var(--ink);background:var(--accent)}
+.b-chip[aria-pressed="true"] small{color:var(--ink)}
+.b-say{position:relative;background:var(--surface);border-radius:var(--r-md);padding:var(--sp-3) var(--sp-4);border:var(--line-thick) solid var(--rule);display:flex;flex-direction:column;gap:var(--sp-1)}
+.b-say::before{content:"";position:absolute;left:var(--sp-6);top:calc(var(--sp-2) * -1);width:var(--sp-3);height:var(--sp-3);background:var(--surface);border-left:var(--line-thick) solid var(--rule);border-top:var(--line-thick) solid var(--rule);transform:rotate(var(--tail-rotate))}
+.b-say.is-error{border-color:var(--danger)}
+.b-say.is-error::before{border-color:var(--danger)}
+.b-say strong{font-size:var(--fs-md)}
+.b-say.is-error strong{color:var(--danger)}
+.b-say p{font-size:var(--fs-sm);color:var(--muted)}
+.b-say .b-btn{margin-top:var(--sp-2);min-height:var(--control-h);font-size:var(--fs-md)}
+.b-kw{display:flex;flex-wrap:wrap;gap:var(--sp-2);margin-top:var(--sp-3)}
+.b-kw span{background:var(--surface);border-radius:var(--r-pill);padding:var(--sp-1) var(--sp-3);font-weight:var(--fw-bold);font-size:var(--fs-sm)}
+
+/* ───────────────────────── C 구성 요소 ───────────────────────── */
+.c-root{position:relative;height:var(--full);display:flex;flex-direction:column;font-family:var(--font-body)}
+.c-scroll{flex:var(--one);overflow-y:auto;padding:var(--sp-6) var(--sp-5) var(--sp-4)}
+.c-title{font-family:var(--font-display);font-size:var(--fs-2xl);font-weight:var(--fw-bold);line-height:var(--lh-tight)}
+.c-lead{color:var(--muted);margin-top:var(--sp-2) !important}
+.c-map{position:relative;width:var(--map-size);height:var(--map-size);margin:var(--sp-6) auto var(--sp-7)}
+.c-map svg{position:absolute;inset:var(--sp-0);width:var(--full);height:var(--full);overflow:visible}
+.c-map path{fill:none;stroke:var(--accent-2);stroke-width:var(--line-stroke);stroke-dasharray:var(--dash);mix-blend-mode:var(--blend)}
+.c-map.is-busy path{animation:c-flow var(--dur-loop) linear infinite}
+@keyframes c-flow{to{stroke-dashoffset:var(--dash-shift)}}
+.c-node{position:absolute;width:var(--node);height:var(--node);transform:translate(calc(var(--half) * -1),calc(var(--half) * -1));border-radius:var(--r-round);border:var(--line-thick) solid var(--ink);background:var(--mk);box-shadow:var(--sh-offset);display:grid;place-items:center;font-family:var(--font-display);font-weight:var(--fw-bold);color:var(--surface);font-size:var(--fs-lg);padding:var(--sp-0)}
+.c-node.n-wood{left:var(--pos-wood-x);top:var(--pos-wood-y)}
+.c-node.n-fire{left:var(--pos-fire-x);top:var(--pos-fire-y)}
+.c-node.n-earth{left:var(--pos-earth-x);top:var(--pos-earth-y)}
+.c-node.n-metal{left:var(--pos-metal-x);top:var(--pos-metal-y)}
+.c-node.n-water{left:var(--pos-water-x);top:var(--pos-water-y)}
+.c-node.is-static{position:relative;transform:none}
+.c-node-label{position:absolute;top:calc(var(--full) + var(--sp-1));left:var(--half);transform:translateX(calc(var(--half) * -1));white-space:nowrap;font-size:var(--fs-xs);color:var(--ink);font-family:var(--font-body);font-weight:var(--fw-bold)}
+.c-node[aria-pressed="true"]{outline:var(--line-heavy) solid var(--ink);outline-offset:var(--sp-1)}
+.c-node.is-dim{opacity:var(--faint)}
+.c-pin{position:absolute;top:calc(var(--sp-3) * -1);right:calc(var(--sp-4) * -1);background:var(--ink);color:var(--surface);font-size:var(--fs-xs);border-radius:var(--r-pill);padding:var(--sp-0) var(--sp-2);font-family:var(--font-body);white-space:nowrap}
+.c-pin.home{background:var(--accent)}
+.c-panel{border-top:var(--line-thick) solid var(--ink);padding-top:var(--sp-4);display:grid;grid-template-columns:auto var(--one-fr);gap:var(--sp-4);align-items:start}
+.c-panel.text{grid-template-columns:var(--one-fr)}
+.c-kicker{font-size:var(--fs-sm);color:var(--muted)}
+.c-name{font-family:var(--font-display);font-size:var(--fs-xl);font-weight:var(--fw-bold);line-height:var(--lh-tight)}
+.c-kw{display:flex;flex-wrap:wrap;gap:var(--sp-1) var(--sp-3);margin-top:var(--sp-2);font-size:var(--fs-sm)}
+.c-kw span{border-bottom:var(--line-thick) solid var(--mk)}
+.c-foot{padding:var(--sp-3) var(--sp-5) var(--sp-5);background:var(--bg);border-top:var(--line) solid var(--rule);display:flex;flex-direction:column;gap:var(--sp-2)}
+.c-btn{width:var(--full);min-height:var(--control-h-lg);border:var(--line-thick) solid var(--ink);border-radius:var(--r-md);background:var(--accent);color:var(--accent-ink);font-weight:var(--fw-bold);font-size:var(--fs-md);box-shadow:var(--sh-offset-ink)}
+.c-btn.alt{background:var(--surface);color:var(--ink)}
+.c-btn:disabled{opacity:var(--dim);cursor:default}
+.c-link{border:none;background:transparent;color:var(--accent-2);font-weight:var(--fw-bold);text-decoration:underline;padding:var(--sp-2);align-self:center}
+.c-link.danger{color:var(--danger)}
+.c-scrim{position:absolute;inset:var(--sp-0);background:var(--scrim);z-index:var(--z-top);border:none;width:var(--full)}
+.c-sheet{position:absolute;left:var(--sp-0);right:var(--sp-0);bottom:var(--sp-0);z-index:var(--z-top);background:var(--surface);border-radius:var(--r-lg) var(--r-lg) var(--sp-0) var(--sp-0);box-shadow:var(--sh-sheet);padding:var(--sp-5) var(--sp-5) var(--sp-6);display:flex;flex-direction:column;gap:var(--sp-4)}
+.c-sheet.is-static{position:relative;border-radius:var(--r-lg)}
+.c-sheet-t{font-family:var(--font-display);font-size:var(--fs-xl);font-weight:var(--fw-bold)}
+.c-field{display:flex;flex-direction:column;gap:var(--sp-1);font-size:var(--fs-sm);font-weight:var(--fw-bold)}
+.c-input{min-height:var(--control-h);border:var(--line-thick) solid var(--ink);border-radius:var(--r-md);padding:var(--sp-2) var(--sp-3);background:var(--surface);font-size:var(--fs-md);font-weight:var(--fw-regular)}
+.c-input[aria-invalid="true"]{border-color:var(--danger);background:var(--danger-bg)}
+.c-check{display:flex;gap:var(--sp-3);align-items:flex-start;font-size:var(--fs-sm);padding:var(--sp-2);border-radius:var(--r-md)}
+.c-check input{width:var(--check);height:var(--check);accent-color:var(--accent-2);margin:var(--sp-0);flex:none}
+.c-check.is-invalid{background:var(--danger-bg);outline:var(--line-thick) solid var(--danger)}
+.c-alert{border:var(--line-thick) solid var(--danger);background:var(--danger-bg);border-radius:var(--r-md);padding:var(--sp-3);display:flex;flex-direction:column;gap:var(--sp-1)}
+.c-alert.info{border-color:var(--ok);background:var(--surface)}
+.c-alert strong{color:var(--danger)}
+.c-alert.info strong{color:var(--ok)}
+.c-alert p{font-size:var(--fs-sm)}
+.c-alert .c-btn{margin-top:var(--sp-2);min-height:var(--control-h)}
+.c-stack{display:flex;flex-direction:column;gap:var(--sp-3);margin-top:var(--sp-3)}
+</style>
+</head>
+<body>
+<header class="sb-top">
+  <p class="sb-title">타래온 시안 스토리북</p>
+  <div class="sb-controls">
+    <div class="seg" role="group" aria-label="시안 선택">
+      <button type="button" data-design="a" aria-pressed="true">A 기운 측정소</button>
+      <button type="button" data-design="b" aria-pressed="false">B 알의 질문</button>
+      <button type="button" data-design="c" aria-pressed="false">C 다섯 친구 지도</button>
+    </div>
+    <div class="seg" role="group" aria-label="보기 선택">
+      <button type="button" data-tab="flow" aria-pressed="true">체험</button>
+      <button type="button" data-tab="gallery" aria-pressed="false">갤러리</button>
+    </div>
+  </div>
+</header>
+<main class="sb-main">
+  <aside class="sb-panel" id="panel" aria-label="시안 정보와 설정"></aside>
+  <section class="phone d-a" id="phone" aria-label="390 × 844 모바일 화면">
+    <div class="screen" id="screen"></div>
+  </section>
+</main>
+<p class="sr-only" aria-live="polite" id="live"></p>
+<script>
+(() => {
+'use strict';
+
+/* ═══════════════════ 1. 원본 규칙 이식 ═══════════════════ */
+
+// 원본: packages/content/pet_definitions/base.json (필드와 값 그대로)
+const PET_DEFINITIONS = {
+  wood:  { id: 'sprout',  name: '새싹이', keywords: ['성장', '호기심', '창의성'] },
+  fire:  { id: 'ember',   name: '불씨',   keywords: ['열정', '활력', '표현'] },
+  earth: { id: 'pebble',  name: '몽돌',   keywords: ['안정', '포용', '신뢰'] },
+  metal: { id: 'crystal', name: '결정',   keywords: ['질서', '집중', '결단'] },
+  water: { id: 'dew',     name: '이슬',   keywords: ['유연함', '지혜', '감수성'] },
+};
+
+// 원본: packages/content/pet_definitions/base.json — 오행 키로 친구 정의를 찾는다. 없는 키는 null.
+function petForElement(element) {
+  return Object.prototype.hasOwnProperty.call(PET_DEFINITIONS, element) ? PET_DEFINITIONS[element] : null;
+}
+
+// 원본: services/api/app/main.py — health(): GET /api/v1/health → {"status": "ok"}
+function healthHandler() {
+  return { status: 'ok' };
+}
+
+// base.json의 키 순서(목→화→토→금→수)를 그대로 쓴다.
+const ELEMENT_ORDER = Object.keys(PET_DEFINITIONS);
+
+/* ═══════════════════ 2. 임시 규칙 (저장소에 원본 없음 — DESIGN.md "임시 규칙" 참고) ═══════════════════ */
+
+// 임시: 사주 계산 규칙은 docs/DEVELOPMENT_LOG.md에서 미정. 태어난 해 끝자리의 천간 오행만 쓴다(입춘 경계 무시).
+const YEAR_STEM_ELEMENT = ['metal', 'metal', 'water', 'water', 'wood', 'wood', 'fire', 'fire', 'earth', 'earth'];
+function stubElementFromYear(year) {
+  return YEAR_STEM_ELEMENT[year % 10];
+}
+
+// 임시: 생년월일 검증. 원본 스키마 없음.
+function validateBirth(birth, today) {
+  const { year, month, day } = birth;
+  if (year == null || month == null || day == null) return { ok: false, code: 'BIRTH_INCOMPLETE' };
+  if (year < 1900) return { ok: false, code: 'BIRTH_OUT_OF_RANGE' };
+  const date = new Date(year, month - 1, day);
+  if (date.getFullYear() !== year || date.getMonth() !== month - 1 || date.getDate() !== day) {
+    return { ok: false, code: 'BIRTH_INVALID', month, day };
+  }
+  const startOfToday = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+  if (date > startOfToday) return { ok: false, code: 'BIRTH_FUTURE' };
+  return { ok: true };
+}
+
+// 임시: 만 나이.
+function ageOn(birth, today) {
+  let age = today.getFullYear() - birth.year;
+  const beforeBirthday = today.getMonth() + 1 < birth.month || (today.getMonth() + 1 === birth.month && today.getDate() < birth.day);
+  if (beforeBirthday) age -= 1;
+  return age;
+}
+
+// 임시: 동의·연령 처리. 연령 기준은 개인정보 보호법 제22조의2(만 14세 미만 법정대리인 동의)를 가정.
+const GUARDIAN_AGE = 14;
+function checkEligibility({ birth, consent }, today) {
+  if (!consent) return { ok: false, code: 'CONSENT_REQUIRED' };
+  if (ageOn(birth, today) < GUARDIAN_AGE) return { ok: false, code: 'GUARDIAN_REQUIRED' };
+  return { ok: true };
+}
+
+/* ═══════════════════ 3. 메모리 가짜 서버 ═══════════════════ */
+
+const USERS = { a: 'demo-user-a', b: 'demo-user-b', c: 'demo-user-c' };
+const DELAYS = { none: 0, short: 800, long: 3000 };
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+function apiError(code, extra) { return Object.assign(new Error(code), { code }, extra || {}); }
+
+const server = {
+  config: { delay: 'none', failure: 'none', health: 'ok', session: 'valid', content: 'ok', existing: 'no' },
+  db: { pets: new Map(), births: new Map() },
+  async call(handler) {
+    const ms = DELAYS[this.config.delay];
+    if (ms) await sleep(ms);
+    if (this.config.failure === 'network') throw apiError('NETWORK');
+    if (this.config.failure === 'server') throw apiError('SERVER_ERROR');
+    return handler();
+  },
+  requireSession() {
+    if (this.config.session !== 'valid') throw apiError('UNAUTHORIZED');
+  },
+  // GET /api/v1/health — 원본 핸들러 그대로 호출
+  health() {
+    return this.call(() => {
+      if (this.config.health === 'down') throw apiError('MAINTENANCE');
+      return healthHandler();
+    });
+  },
+  // 가정 엔드포인트: 생일로 오행과 친구 정의를 계산(저장하지 않음)
+  preview(userId, { birth, consent }) {
+    return this.call(() => {
+      const now = new Date();
+      const valid = validateBirth(birth, now);
+      if (!valid.ok) throw apiError(valid.code, valid);
+      const eligible = checkEligibility({ birth, consent }, now);
+      if (!eligible.ok) throw apiError(eligible.code);
+      const element = stubElementFromYear(birth.year);
+      return { element, pet: this.config.content === 'missing' ? null : petForElement(element) };
+    });
+  },
+  // 가정 엔드포인트: 친구 저장. 사용자당 하나(중복 방지)
+  save(userId, { element, birth }) {
+    return this.call(() => {
+      this.requireSession();
+      if (this.db.pets.has(userId)) throw apiError('DUPLICATE');
+      const pet = petForElement(element);
+      if (!pet) throw apiError('SERVER_ERROR');
+      const record = { id: `pet-${userId}`, userId, element, pet: { ...pet, keywords: [...pet.keywords] }, createdAt: new Date().toISOString() };
+      this.db.pets.set(userId, record);
+      this.db.births.set(userId, { ...birth });
+      return record;
+    });
+  },
+  mine(userId) {
+    return this.call(() => {
+      this.requireSession();
+      const record = this.db.pets.get(userId);
+      if (!record) throw apiError('NOT_FOUND');
+      return record;
+    });
+  },
+  // 가정 엔드포인트: 친구 기록과 생년월일을 함께 지운다
+  remove(userId) {
+    return this.call(() => {
+      this.requireSession();
+      this.db.pets.delete(userId);
+      this.db.births.delete(userId);
+      return { deleted: true };
+    });
+  },
+  setExisting(on) {
+    for (const userId of Object.values(USERS)) {
+      const current = this.db.pets.get(userId);
+      if (on && !current) {
+        this.db.pets.set(userId, { id: `pet-${userId}`, userId, element: 'fire', pet: { ...PET_DEFINITIONS.fire, keywords: [...PET_DEFINITIONS.fire.keywords] }, createdAt: '2026-11-02T09:00:00.000Z', seeded: true });
+      }
+      if (!on && current && current.seeded) this.db.pets.delete(userId);
+    }
+  },
+};
+
+/* ═══════════════════ 4. 문구와 형식 ═══════════════════ */
+
+const EL_NAME = { wood: '목', fire: '화', earth: '토', metal: '금', water: '수' };
+const EL_HANJA = { wood: '木', fire: '火', earth: '土', metal: '金', water: '水' };
+const elLabel = (el) => `${EL_NAME[el]}(${EL_HANJA[el]})`;
+function hasBatchim(word) {
+  const code = word.charCodeAt(word.length - 1);
+  return code >= 0xac00 && code <= 0xd7a3 && (code - 0xac00) % 28 > 0;
+}
+const iga = (w) => w + (hasBatchim(w) ? '이' : '가');
+const wagwa = (w) => w + (hasBatchim(w) ? '과' : '와');
+const eulreul = (w) => w + (hasBatchim(w) ? '을' : '를');
+const elEul = (el) => elLabel(el) + (hasBatchim(EL_NAME[el]) ? '을' : '를');
+
+const JIJI = [
+  ['자시', '밤 11시–새벽 1시', 23], ['축시', '새벽 1–3시', 1], ['인시', '새벽 3–5시', 3], ['묘시', '아침 5–7시', 5],
+  ['진시', '아침 7–9시', 7], ['사시', '오전 9–11시', 9], ['오시', '낮 11시–오후 1시', 11], ['미시', '오후 1–3시', 13],
+  ['신시', '오후 3–5시', 15], ['유시', '저녁 5–7시', 17], ['술시', '저녁 7–9시', 19], ['해시', '밤 9–11시', 21],
+];
+function fmtBirth(b, jiji) {
+  const date = `${b.year}년 ${b.month}월 ${b.day}일`;
+  if (b.hour == null) return `${date}, 시각 모름`;
+  if (jiji) { const found = JIJI.find((j) => j[2] === b.hour); if (found) return `${date}, ${found[0]}`; }
+  return `${date}, ${b.hour}시`;
+}
+function fmtDate(iso) { const d = new Date(iso); return `${d.getFullYear()}년 ${d.getMonth() + 1}월 ${d.getDate()}일`; }
+
+function msgFor(err) {
+  if (!err) return null;
+  switch (err.code) {
+    case 'BIRTH_INCOMPLETE': return { kind: 'validation', title: '생년월일을 모두 입력해 주세요', body: '연도, 월, 일이 모두 있어야 기운을 알 수 있어요.' };
+    case 'BIRTH_OUT_OF_RANGE': return { kind: 'validation', title: '1900년 이후 날짜만 쓸 수 있어요', body: '태어난 해를 다시 확인해 주세요.' };
+    case 'BIRTH_INVALID':
+      if (err.month < 1 || err.month > 12) return { kind: 'validation', title: '달력에 없는 날짜예요', body: `${err.month}월은 없어요. 1월부터 12월 사이로 입력해 주세요.` };
+      return { kind: 'validation', title: '달력에 없는 날짜예요', body: `${err.month}월에는 ${err.day}일이 없어요. 날짜를 고쳐 주세요.` };
+    case 'BIRTH_FUTURE': return { kind: 'validation', title: '오늘 이후 날짜는 쓸 수 없어요', body: '태어난 날을 입력해 주세요.' };
+    case 'CONSENT_REQUIRED': return { kind: 'consent', title: '생일 사용에 동의해야 해요', body: '생년월일은 기운을 계산하는 데만 쓰고, 언제든 지울 수 있어요.' };
+    case 'GUARDIAN_REQUIRED': return { kind: 'guardian', title: '만 14세 미만은 보호자 동의가 필요해요', body: '보호자와 함께 다시 와 주세요. 입력한 생일은 저장하지 않았어요.' };
+    case 'NETWORK': return { kind: 'error', title: '연결이 끊겼어요', body: '인터넷 연결을 확인하고 다시 시도해 주세요. 입력한 내용은 그대로 있어요.', action: ['retry', '다시 시도'] };
+    case 'SERVER_ERROR': return { kind: 'error', title: '서버가 요청을 처리하지 못했어요', body: '잠시 후 다시 시도해 주세요. 입력한 내용은 그대로 있어요.', action: ['retry', '다시 시도'] };
+    case 'MAINTENANCE': return { kind: 'maintenance', title: '지금은 점검 중이에요', body: '서버 상태 확인에 실패했어요. 점검이 끝나면 다시 확인해 주세요.', action: ['retry', '다시 확인'] };
+    case 'UNAUTHORIZED': return { kind: 'unauthorized', title: '로그인이 만료됐어요', body: '다시 로그인하면 만난 친구를 이어서 저장해요.', action: ['relogin', '다시 로그인하고 저장'] };
+    case 'DUPLICATE': return { kind: 'duplicate', title: '이미 함께하는 친구가 있어요', body: '한 사람은 친구 하나와 함께해요. 지금 친구를 먼저 확인해 주세요.', action: ['showMine', '지금 친구 보기'] };
+    case 'NOT_FOUND': return { kind: 'empty', title: '아직 함께하는 친구가 없어요', body: '생일로 친구를 먼저 만나 주세요.' };
+    default: return { kind: 'error', title: '요청을 처리하지 못했어요', body: '다시 시도해 주세요.', action: ['retry', '다시 시도'] };
+  }
+}
+const busyLabel = { meet: '찾는 중', save: '저장하는 중', delete: '지우는 중', mine: '불러오는 중' };
+
+/* ═══════════════════ 5. 상태 ═══════════════════ */
+
+function newState() {
+  return {
+    birth: { year: null, month: null, day: null, hour: null },
+    digits: '', dateStr: '', consent: false,
+    busy: null, error: null, result: null, saved: null, confirmDelete: false, notice: null, lastOp: null,
+    step: 'consent', drawer: false, browse: null,
+  };
+}
+const states = { a: newState(), b: newState(), c: newState() };
+const ui = { design: 'a', tab: 'flow', gallery: { a: 'state:loading', b: 'state:loading', c: 'state:loading' } };
+const SAMPLE_BIRTH = { year: 1994, month: 3, day: 12, hour: null };
+const pickErr = (err) => ({ ...err, code: err.code || 'UNKNOWN' });
+
+function parseDigits(d) {
+  return { year: d.length >= 4 ? +d.slice(0, 4) : null, month: d.length >= 6 ? +d.slice(4, 6) : null, day: d.length === 8 ? +d.slice(6, 8) : null };
+}
+function parseDateStr(str) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(str || '');
+  return m ? { year: +m[1], month: +m[2], day: +m[3] } : { year: null, month: null, day: null };
+}
+
+async function meet(key) {
+  const s = states[key];
+  if (s.busy) return;
+  s.error = null; s.notice = null; s.confirmDelete = false;
+  const now = new Date();
+  const valid = validateBirth(s.birth, now);
+  if (!valid.ok) { s.error = { ...valid, during: 'input' }; render(); return; }
+  const eligible = checkEligibility({ birth: s.birth, consent: s.consent }, now);
+  if (!eligible.ok) { s.error = { code: eligible.code, during: 'input' }; render(); return; }
+  s.busy = 'meet'; s.lastOp = 'meet'; render();
+  try {
+    await server.health();
+    const res = await server.preview(USERS[key], { birth: s.birth, consent: s.consent });
+    s.result = res;
+    if (key === 'b' && res.pet) s.step = 'meet';
+    if (key === 'c') { s.drawer = false; s.browse = res.element; }
+  } catch (err) {
+    s.error = { ...pickErr(err), during: 'meet' };
+  } finally {
+    s.busy = null; render();
+  }
+}
+async function save(key) {
+  const s = states[key];
+  if (s.busy || !s.result || !s.result.pet) return;
+  s.error = null; s.busy = 'save'; s.lastOp = 'save'; render();
+  try {
+    s.saved = await server.save(USERS[key], { element: s.result.element, birth: s.birth });
+    if (key === 'b') s.step = 'saved';
+  } catch (err) {
+    s.error = { ...pickErr(err), during: 'save' };
+  } finally {
+    s.busy = null; render();
+  }
+}
+async function removeRecord(key) {
+  const s = states[key];
+  if (s.busy) return;
+  s.error = null; s.busy = 'delete'; s.lastOp = 'delete'; render();
+  try {
+    await server.remove(USERS[key]);
+    const fresh = newState();
+    fresh.notice = 'deleted';
+    if (key === 'b') fresh.step = 'deleted';
+    states[key] = fresh;
+  } catch (err) {
+    s.error = { ...pickErr(err), during: 'delete' };
+    s.confirmDelete = false;
+    s.busy = null;
+  }
+  render();
+}
+async function showMine(key) {
+  const s = states[key];
+  if (s.busy) return;
+  s.error = null; s.busy = 'mine'; s.lastOp = 'mine'; render();
+  try {
+    const record = await server.mine(USERS[key]);
+    s.saved = record; s.result = { element: record.element, pet: record.pet };
+    if (key === 'b') s.step = 'saved';
+    if (key === 'c') s.browse = record.element;
+  } catch (err) {
+    s.error = { ...pickErr(err), during: 'mine' };
+  } finally {
+    s.busy = null; render();
+  }
+}
+function relogin(key) {
+  server.config.session = 'valid';
+  renderPanel();
+  return save(key);
+}
+function retry(key) {
+  const op = states[key].lastOp;
+  if (op === 'save') return save(key);
+  if (op === 'delete') return removeRecord(key);
+  if (op === 'mine') return showMine(key);
+  return meet(key);
+}
+function clearInputError(s) { if (s.error && s.error.during === 'input') s.error = null; s.notice = null; }
+
+/* ═══════════════════ 6. 공통 마크업 조각 ═══════════════════ */
+
+const creature = (el, extra) => el
+  ? `<span class="creature el-${el}${extra ? ' ' + extra : ''}" aria-hidden="true"><i></i><i></i></span>`
+  : `<span class="creature is-unknown${extra ? ' ' + extra : ''}" aria-hidden="true"></span>`;
+const attr = (cond, text) => (cond ? ` ${text}` : '');
+
+/* ═══════════════════ 7. 시안 A: 기운 측정소 ═══════════════════ */
+
+const WHEELS = [
+  { k: 'year', label: '년', aria: '태어난 해', min: 1900, max: () => new Date().getFullYear(), start: 1990, big: 10 },
+  { k: 'month', label: '월', aria: '태어난 달', min: 1, max: () => 12, start: 1, big: 3 },
+  { k: 'day', label: '일', aria: '태어난 날', min: 1, max: () => 31, start: 1, big: 5 },
+  { k: 'hour', label: '시', aria: '태어난 시각', min: 0, max: () => 23, start: 0, big: 3, nullable: true },
+];
+function wheelNext(w, v, dir) {
+  const max = w.max();
+  if (v == null) return dir > 0 ? w.start : (w.nullable ? max : w.start);
+  let n = v + dir;
+  if (w.nullable && (n < w.min || n > max)) return null;
+  if (n > max) n = w.min + (n - max - 1);
+  if (n < w.min) n = max - (w.min - n - 1);
+  return n;
+}
+const fmtWheel = (w, v) => (v == null ? (w.nullable ? '모름' : '—') : (w.k === 'year' ? String(v) : String(v).padStart(2, '0')));
+
+function aGauge(pos, mode) {
+  const marks = ELEMENT_ORDER.map((el, i) =>
+    `<span class="a-mark el-${el}${mode === 'on' && i === pos ? ' is-on' : ''}" style="--i:${i}"><span><i></i>${elLabel(el)}</span></span>`).join('');
+  const label = mode === 'on' ? `바늘이 ${elEul(ELEMENT_ORDER[pos])} 가리켜요` : mode === 'busy' ? '바늘이 움직이는 중' : '바늘이 쉬고 있어요';
+  const needle = mode === 'busy' ? 'is-busy anim' : mode === 'idle' ? 'is-idle' : '';
+  return `<div class="a-gauge" role="img" aria-label="기운 계기판: ${label}"><div class="a-arc"></div>${marks}<div class="a-needle ${needle}" style="--pos:${pos}"></div><div class="a-hub"></div></div>`;
+}
+function aWindow(r, busy) {
+  if (busy === 'meet') return `<div class="a-window"><div class="a-port">${creature(null)}</div><div class="a-read"><p class="a-read-v">재는 중</p><p class="a-read-s">바늘이 멈추면 친구가 나타나요.</p></div></div>`;
+  if (!r) return `<div class="a-window"><div class="a-port">${creature(null)}</div><div class="a-read"><p class="a-read-v">비어 있어요</p><p class="a-read-s">생일을 맞추고 기운을 재면 이 창에 친구가 나타나요.</p></div></div>`;
+  if (!r.pet) return `<div class="a-window"><div class="a-port">${creature(null)}</div><div class="a-read"><p class="a-read-k">${elLabel(r.element)}</p><p class="a-read-v">친구 없음</p></div></div>`;
+  return `<div class="a-window"><div class="a-port">${creature(r.element)}</div><div class="a-read"><p class="a-read-k">${elLabel(r.element)}의 친구</p><p class="a-read-v">${r.pet.name}</p><p class="a-tags">${r.pet.keywords.map((k) => `<span>${k}</span>`).join('')}</p></div></div>`;
+}
+function aWheels(birth, invalid) {
+  return `<div class="a-wheels">${WHEELS.map((w) => {
+    const v = birth[w.k];
+    const up = wheelNext(w, v, 1); const down = wheelNext(w, v, -1);
+    return `<div class="a-wheel${invalid ? ' is-invalid' : ''}" role="spinbutton" tabindex="0" data-wheel="${w.k}" data-fid="w-${w.k}" aria-label="${w.aria}" aria-valuetext="${fmtWheel(w, v)}${v == null ? '' : w.label}"${attr(invalid, 'aria-invalid="true"')}>
+      <button type="button" tabindex="-1" data-act="wheel" data-k="${w.k}" data-dir="1" aria-label="${w.aria} 올리기">▲</button>
+      <span class="ghost">${fmtWheel(w, up)}</span><span class="cur">${fmtWheel(w, v)}</span><span class="ghost">${fmtWheel(w, down)}</span>
+      <button type="button" tabindex="-1" data-act="wheel" data-k="${w.k}" data-dir="-1" aria-label="${w.aria} 내리기">▼</button>
+      <span class="a-wheel-label">${w.label}</span></div>`;
+  }).join('')}</div>`;
+}
+function aSwitch(on, invalid) {
+  return `<div class="a-consent${invalid ? ' is-invalid' : ''}"><button type="button" class="a-switch" role="switch" aria-checked="${on}" aria-labelledby="a-consent-t" data-act="a-consent" data-fid="a-consent"></button>
+    <p id="a-consent-t">생일을 친구 찾기에만 쓰는 데 동의해요<small>측정소에 남긴 기록은 언제든 지울 수 있어요.</small></p></div>`;
+}
+function aPlate(m, ok) {
+  if (!m) return '';
+  const act = m.action ? `<div class="a-actions"><button type="button" class="a-line" data-act="${m.action[0]}">${m.action[1]}</button></div>` : '';
+  return `<div class="a-warn${ok ? ' ok' : ''}" role="${ok ? 'status' : 'alert'}"><div class="a-warn-in"><strong>${m.title}</strong><p>${m.body}</p>${act}</div></div>`;
+}
+function renderA(s) {
+  const r = s.result; const err = s.error; const m = msgFor(err);
+  const pos = r ? ELEMENT_ORDER.indexOf(r.element) : 2;
+  const mode = s.busy === 'meet' ? 'busy' : (r ? 'on' : 'idle');
+  const lamp = s.busy ? ['busy', busyLabel[s.busy]] : (err && err.code === 'MAINTENANCE' ? ['down', '점검 중'] : ['ok', '연결됨']);
+  const inputErr = err && err.during === 'input';
+  const wheelsBad = inputErr && err.code !== 'CONSENT_REQUIRED';
+  const consentBad = inputErr && err.code === 'CONSENT_REQUIRED';
+  let body = '';
+  if (s.saved) {
+    body = s.confirmDelete
+      ? `<div class="a-warn" role="alert"><div class="a-warn-in"><strong>기록을 지울까요?</strong><p>생년월일과 ${s.saved.pet.name} 기록이 모두 지워지고 되돌릴 수 없어요.</p><div class="a-actions"><button type="button" class="a-line danger" data-act="delete"${attr(s.busy, 'disabled')}>${s.busy === 'delete' ? '지우는 중…' : '기록 지우기'}</button><button type="button" class="a-line" data-act="cancelDelete">그대로 두기</button></div></div></div>`
+      : `${aPlate({ title: `${eulreul(s.saved.pet.name)} 데려왔어요`, body: `${fmtDate(s.saved.createdAt)}에 측정소 기록에 남겼어요.` }, true)}<button type="button" class="a-line danger" data-act="askDelete">기록 지우기</button>`;
+    if (err && !s.confirmDelete) body = aPlate(m) + body;
+  } else if (r) {
+    body = `<div class="a-strip"><span>${fmtBirth(s.birth)}</span><button type="button" data-act="edit"${attr(s.busy, 'disabled')}>고치기</button></div>`;
+    if (!r.pet) {
+      body += `<div class="a-warn" role="status"><div class="a-warn-in"><strong>이 기운의 친구 정보가 아직 없어요</strong><p>${elLabel(r.element)} 기운은 확인했지만 친구 정보가 비어 있어요. 다른 생일로 다시 재거나 나중에 다시 와 주세요.</p><div class="a-actions"><button type="button" class="a-line" data-act="edit">생일 고치기</button></div></div></div>`;
+    } else {
+      body += aPlate(m) + `<button type="button" class="a-lever" data-act="save"${attr(s.busy, 'disabled')}>${s.busy ? busyLabel[s.busy] + '…' : `${eulreul(r.pet.name)} 데려오기`}</button>`;
+    }
+  } else {
+    const deleted = s.notice === 'deleted' ? aPlate({ title: '기록을 지웠어요', body: '생년월일과 친구 기록이 모두 지워졌어요. 다시 재면 새로 만날 수 있어요.' }, true) : '';
+    body = deleted + aPlate(m) + aWheels(s.birth, wheelsBad) + aSwitch(s.consent, consentBad) +
+      `<button type="button" class="a-lever" data-act="meet"${attr(s.busy, 'disabled')}>${s.busy === 'meet' ? '재는 중…' : '기운 재기'}</button>`;
+  }
+  return `<div class="a-root"><div class="a-plate"><span>타래온 기운 측정소</span><span class="a-lamp" data-state="${lamp[0]}">${lamp[1]}</span></div>${aGauge(pos, mode)}${aWindow(r, s.busy)}${body}</div>`;
+}
+
+/* ═══════════════════ 8. 시안 B: 알의 질문 ═══════════════════ */
+
+const B_STEPS = ['consent', 'birth', 'hour', 'hatch', 'meet', 'saved'];
+const bEgg = (cracks, busy) => `<div class="b-egg${busy ? ' is-busy anim' : ''}" role="img" aria-label="금이 ${cracks}줄 간 알">${'<i></i>'.repeat(cracks)}</div>`;
+function bSay(m, error) {
+  if (!m) return '';
+  const act = m.action ? `<button type="button" class="b-btn" data-act="${m.action[0]}">${m.action[1]}</button>` : '';
+  return `<div class="b-say${error ? ' is-error' : ''}" role="${error ? 'alert' : 'status'}"><strong>${m.title}</strong><p>${m.body}</p>${act}</div>`;
+}
+function bDate(digits, invalid) {
+  const slot = (from, len) => {
+    const part = digits.slice(from, from + len);
+    return part + `<span class="b-ph">${'0'.repeat(len - part.length)}</span>`;
+  };
+  return `<p class="b-date${invalid ? ' is-invalid' : ''}" aria-label="입력한 생년월일 ${digits.length}자리">${slot(0, 4)}<small>년</small>${slot(4, 2)}<small>월</small>${slot(6, 2)}<small>일</small></p>`;
+}
+function bKeypad() {
+  const keys = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '', '0', 'del'];
+  return `<div class="b-keys">${keys.map((k) => k === '' ? '<span></span>'
+    : k === 'del' ? '<button type="button" class="b-key fn" data-act="b-key" data-key="del" aria-label="한 자리 지우기">지우기</button>'
+    : `<button type="button" class="b-key" data-act="b-key" data-key="${k}">${k}</button>`).join('')}</div>`;
+}
+function bChips(hour) {
+  const chip = (label, sub, value) => `<button type="button" class="b-chip" data-act="b-hour" data-hour="${value}" aria-pressed="${String(value) === String(hour)}">${label}${sub ? `<small>${sub}</small>` : ''}</button>`;
+  return `<div class="b-chips">${chip('모름', '괜찮아요', 'null')}${JIJI.map((j) => chip(j[0], j[1], j[2])).join('')}</div>`;
+}
+const bHatchButton = (busy) => `<button type="button" class="b-egg b-hatch${busy ? ' is-busy anim' : ''}" data-hold="b" data-fid="b-hatch" aria-label="알을 길게 눌러 깨우기"${attr(busy, 'disabled')}>${'<i></i>'.repeat(3)}</button>`;
+const bBorn = (el) => `<div class="b-born">${creature(el)}<div class="b-cup"></div></div>`;
+
+function renderB(s) {
+  const step = s.step; const m = msgFor(s.error); const err = s.error;
+  const idx = B_STEPS.indexOf(step);
+  const back = ['birth', 'hour', 'hatch'].includes(step) && !s.busy ? '<button type="button" class="b-back" data-act="b-back">이전 질문</button>' : '<span></span>';
+  const count = idx >= 0 && idx < 4 ? `<span class="b-count">질문 ${idx + 1}/4</span>` : '<span></span>';
+  const top = `<div class="b-top">${back}${count}</div>`;
+  let main = '';
+  if (step === 'consent') {
+    main = `${bEgg(0)}<div><h2 class="b-q">생일을 알려 줄래요?</h2><p class="b-sub">알 속 친구는 당신의 생일에서 기운을 읽고 태어나요. 생일은 친구를 찾는 데만 쓰고, 언제든 지울 수 있어요.</p></div>
+      ${s.notice === 'deleted' ? bSay({ title: '기록을 지웠어요', body: '생년월일과 친구 기록이 모두 지워졌어요.' }) : ''}
+      <div class="b-bottom">${bSay(m, true)}<button type="button" class="b-btn" data-act="b-consent">생일 알려 주기</button><button type="button" class="b-btn plain" data-act="b-decline">다음에 할게요</button></div>`;
+  } else if (step === 'birth') {
+    const bad = err && err.during === 'input';
+    main = `${bEgg(1)}<div><h2 class="b-q">언제 태어났어요?</h2>${bDate(s.digits, bad)}</div>
+      <div class="b-bottom">${bSay(m, true)}${bKeypad()}<button type="button" class="b-btn" data-act="b-next" data-fid="b-next"${attr(s.digits.length < 8, 'disabled')}>다음</button></div>`;
+  } else if (step === 'hour') {
+    main = `${bEgg(2)}<div><h2 class="b-q">태어난 시각도 알아요?</h2><p class="b-sub">몰라도 괜찮아요. 지금은 시각 없이도 친구를 찾을 수 있어요.</p></div>
+      <div class="b-bottom">${bChips(s.birth.hour)}<button type="button" class="b-btn" data-act="b-next-hour">다음</button></div>`;
+  } else if (step === 'hatch') {
+    const empty = s.result && !s.result.pet;
+    const say = empty
+      ? bSay({ title: '알이 아직 조용해요', body: `${elLabel(s.result.element)} 기운은 찾았지만 친구 정보가 비어 있어요. 생일을 고치거나 나중에 다시 깨워 주세요.`, action: ['edit', '생일 고치기'] })
+      : bSay(m, true);
+    main = `<div><h2 class="b-q">알을 꾹 눌러 깨워 주세요</h2><p class="b-sub">${fmtBirth(s.birth, true)}</p></div>
+      ${bHatchButton(s.busy === 'meet')}<p class="b-hatch-label">${s.busy === 'meet' ? '알이 흔들려요…' : '손을 떼지 말고 기다려 주세요'}</p>
+      <div class="b-bottom">${say}</div>`;
+  } else if (step === 'meet' && s.result && s.result.pet) {
+    const pet = s.result.pet;
+    main = `${bBorn(s.result.element)}<div><h2 class="b-q">${iga(pet.name)} 태어났어요</h2><p class="b-sub">${elLabel(s.result.element)} 기운을 닮았어요.</p><div class="b-kw el-${s.result.element}">${pet.keywords.map((k) => `<span>${k}</span>`).join('')}</div></div>
+      <div class="b-bottom">${bSay(m, true)}<button type="button" class="b-btn" data-act="save"${attr(s.busy, 'disabled')}>${s.busy ? busyLabel[s.busy] + '…' : `${wagwa(pet.name)} 함께하기`}</button></div>`;
+  } else if (step === 'saved' && s.saved) {
+    const rec = s.saved;
+    const confirm = s.confirmDelete
+      ? `<div class="b-say is-error" role="alert"><strong>정말 지울까요?</strong><p>생년월일과 ${rec.pet.name} 기록이 모두 지워지고 되돌릴 수 없어요.</p><button type="button" class="b-btn" data-act="delete"${attr(s.busy, 'disabled')}>${s.busy === 'delete' ? '지우는 중…' : '생일과 기록 지우기'}</button><button type="button" class="b-btn plain" data-act="cancelDelete">그대로 두기</button></div>`
+      : `${bSay(m, true)}<button type="button" class="b-btn plain danger" data-act="askDelete">생일과 기록 지우기</button>`;
+    main = `${bBorn(rec.element)}<div><h2 class="b-q">${iga(rec.pet.name)} 당신 곁에 왔어요</h2><p class="b-sub">${fmtDate(rec.createdAt)}에 함께하기 시작했어요.</p></div><div class="b-bottom">${confirm}</div>`;
+  } else if (step === 'deleted') {
+    main = `${bEgg(0)}<div><h2 class="b-q">기록을 지웠어요</h2><p class="b-sub">생년월일과 친구 기록이 모두 지워졌어요.</p></div><div class="b-bottom"><button type="button" class="b-btn" data-act="reset">처음부터 다시</button></div>`;
+  }
+  return `<div class="b-root">${top}${main}</div>`;
+}
+function bKey(s, key) {
+  if (key === 'del') s.digits = s.digits.slice(0, -1);
+  else if (/^\d$/.test(key) && s.digits.length < 8) s.digits += key;
+  else return;
+  s.birth = { ...s.birth, ...parseDigits(s.digits) };
+  clearInputError(s);
+}
+function bNext(s) {
+  const now = new Date();
+  const valid = validateBirth(s.birth, now);
+  if (!valid.ok) { s.error = { ...valid, during: 'input' }; return; }
+  if (ageOn(s.birth, now) < GUARDIAN_AGE) { s.error = { code: 'GUARDIAN_REQUIRED', during: 'input' }; return; }
+  s.error = null; s.step = 'hour';
+}
+
+/* ═══════════════════ 9. 시안 C: 다섯 친구 지도 ═══════════════════ */
+
+// 지도 좌표(viewBox 0–100): 노드 위치 토큰과 같은 값. 상생 순서로 잇는다.
+const C_POINTS = { wood: [50, 10], fire: [90, 40], earth: [75, 88], metal: [25, 88], water: [10, 40] };
+function cMap(s, opts) {
+  const o = opts || {};
+  const mine = s.result ? s.result.element : null;
+  const home = s.saved ? s.saved.element : null;
+  const path = ELEMENT_ORDER.map((el, i) => `${i ? 'L' : 'M'}${C_POINTS[el][0]} ${C_POINTS[el][1]}`).join(' ') + ' Z';
+  const nodes = ELEMENT_ORDER.map((el) => {
+    const pin = home === el ? '<span class="c-pin home">우리 집</span>' : (mine === el ? '<span class="c-pin">나</span>' : '');
+    const dim = s.busy === 'meet' || (mine && mine !== el && !o.noDim);
+    return `<button type="button" class="c-node n-${el} el-${el}${dim ? ' is-dim' : ''}" data-act="c-browse" data-el="${el}" aria-pressed="${s.browse === el}" aria-label="${PET_DEFINITIONS[el].name}, ${elLabel(el)}${home === el ? ', 우리 집 친구' : mine === el ? ', 내 기운' : ''}">${EL_HANJA[el]}<span class="c-node-label">${PET_DEFINITIONS[el].name}</span>${pin}</button>`;
+  }).join('');
+  return `<div class="c-map${s.busy === 'meet' ? ' is-busy' : ''}"><svg viewBox="0 0 100 100" aria-hidden="true"><path class="anim" d="${path}"></path></svg>${nodes}</div>`;
+}
+function cFriend(el, kicker) {
+  const pet = petForElement(el);
+  return `<div class="c-panel">${creature(el)}<div><p class="c-kicker">${kicker}</p><h3 class="c-name">${pet.name}</h3><p class="c-kw el-${el}">${pet.keywords.map((k) => `<span>${k}</span>`).join('')}</p></div></div>`;
+}
+function cAlert(m, info) {
+  if (!m) return '';
+  const act = m.action ? `<button type="button" class="c-btn alt" data-act="${m.action[0]}">${m.action[1]}</button>` : '';
+  return `<div class="c-alert${info ? ' info' : ''}" role="${info ? 'status' : 'alert'}"><strong>${m.title}</strong><p>${m.body}</p>${act}</div>`;
+}
+function cSheet(s, isStatic) {
+  const err = s.error; const m = msgFor(err);
+  const inputErr = err && err.during === 'input';
+  const dateBad = inputErr && err.code !== 'CONSENT_REQUIRED';
+  const consentBad = inputErr && err.code === 'CONSENT_REQUIRED';
+  const today = new Date(); const max = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+  const hours = ['<option value="">모름</option>'].concat(Array.from({ length: 24 }, (_, h) => `<option value="${h}"${s.birth.hour === h ? ' selected' : ''}>${h}시</option>`)).join('');
+  return `${isStatic ? '' : '<button type="button" class="c-scrim" data-act="c-close" aria-label="입력 닫기"></button>'}
+  <section class="c-sheet${isStatic ? ' is-static' : ''}" role="dialog" aria-modal="${!isStatic}" aria-labelledby="c-sheet-t">
+    <h2 class="c-sheet-t" id="c-sheet-t">내 자리 찾기</h2>
+    <p class="c-lead">생일로 다섯 자리 중 당신의 기운을 찾아요.</p>
+    <label class="c-field">생년월일<input class="c-input" type="date" min="1900-01-01" max="${max}" value="${s.dateStr}" data-bind="c-date" data-fid="c-date"${attr(dateBad, 'aria-invalid="true"')}></label>
+    <label class="c-field">태어난 시각 (선택)<select class="c-input" data-bind="c-hour" data-fid="c-hour">${hours}</select></label>
+    <label class="c-check${consentBad ? ' is-invalid' : ''}"><input type="checkbox" data-bind="c-consent" data-fid="c-consent"${attr(s.consent, 'checked')}><span>생년월일을 친구 찾기에만 쓰는 데 동의해요. 기록은 언제든 지울 수 있어요.</span></label>
+    ${cAlert(m)}
+    <button type="button" class="c-btn" data-act="meet"${attr(s.busy, 'disabled')}>${s.busy === 'meet' ? '찾는 중…' : '지도에서 찾기'}</button>
+    ${isStatic ? '' : '<button type="button" class="c-link" data-act="c-close">닫기</button>'}
+  </section>`;
+}
+function renderC(s) {
+  const r = s.result; const m = msgFor(s.error);
+  let panel = ''; let foot = '';
+  if (s.busy === 'meet') {
+    panel = '<div class="c-panel text"><p class="c-name">지도를 살피는 중이에요</p><p class="c-lead">다섯 자리 중 당신의 기운이 머무는 곳을 찾고 있어요.</p></div>';
+  } else if (s.saved) {
+    const rec = s.saved;
+    panel = cFriend(rec.element, `우리 집 친구, ${fmtDate(rec.createdAt)}부터`);
+    panel += `<div class="c-stack">${s.error ? cAlert(m) : ''}${s.confirmDelete
+      ? `<div class="c-alert" role="alert"><strong>기록을 지울까요?</strong><p>생년월일과 ${rec.pet.name} 기록이 모두 지워지고 되돌릴 수 없어요.</p><button type="button" class="c-btn" data-act="delete"${attr(s.busy, 'disabled')}>${s.busy === 'delete' ? '지우는 중…' : '기록 지우기'}</button><button type="button" class="c-link" data-act="cancelDelete">그대로 두기</button></div>`
+      : '<button type="button" class="c-link danger" data-act="askDelete">생년월일과 친구 기록 지우기</button>'}</div>`;
+  } else if (r && !r.pet) {
+    panel = `<div class="c-panel text">${cAlert({ title: `${elLabel(r.element)} 자리가 비어 있어요`, body: '기운은 찾았지만 이 자리의 친구 정보가 아직 없어요. 생일을 고치거나 나중에 다시 찾아 주세요.' }, true)}</div>`;
+    foot = '<button type="button" class="c-btn" data-act="c-open">생일 다시 입력</button>';
+  } else if (r) {
+    panel = cFriend(r.element, `당신의 자리는 ${elLabel(r.element)}예요`) + `<div class="c-stack">${cAlert(m)}</div>`;
+    foot = `<button type="button" class="c-btn" data-act="save"${attr(s.busy, 'disabled')}>${s.busy ? busyLabel[s.busy] + '…' : `${eulreul(r.pet.name)} 우리 집에 들이기`}</button><button type="button" class="c-link" data-act="c-open">생일 다시 입력</button>`;
+  } else {
+    const deleted = s.notice === 'deleted' ? cAlert({ title: '기록을 지웠어요', body: '생년월일과 친구 기록이 모두 지워졌어요.' }, true) : '';
+    panel = (s.browse ? cFriend(s.browse, `${elLabel(s.browse)} 자리의 친구`) : '<div class="c-panel text"><p class="c-lead">자리를 눌러 다섯 친구를 먼저 둘러보세요. 생일을 입력하면 당신의 자리가 표시돼요.</p></div>') + (deleted ? `<div class="c-stack">${deleted}</div>` : '');
+    foot = '<button type="button" class="c-btn" data-act="c-open">내 자리 찾기</button>';
+  }
+  return `<div class="c-root"><div class="c-scroll"><h2 class="c-title">다섯 친구가 사는 지도</h2><p class="c-lead">당신의 생일이 이 중 한 자리를 가리켜요.</p>${cMap(s)}${panel}</div>${foot ? `<div class="c-foot">${foot}</div>` : ''}${s.drawer ? cSheet(s) : ''}</div>`;
+}
+
+/* ═══════════════════ 10. 갤러리 ═══════════════════ */
+
+const DESIGNS = {
+  a: { name: '기운 측정소', line: '한 화면짜리 계기판이에요. 생일 휠을 맞추고 레버를 당기면 바늘이 오행을 가리키고, 측정창에 친구가 나타나요.' },
+  b: { name: '알의 질문', line: '알이 한 화면에 질문 하나씩 물어요. 답할수록 금이 가고, 마지막에 알을 꾹 눌러 깨워요.' },
+  c: { name: '다섯 친구 지도', line: '다섯 친구가 사는 지도를 먼저 둘러봐요. 생일을 넣으면 내 자리가 표시되고, 친구를 우리 집에 들여요.' },
+};
+const STATE_ITEMS = [
+  ['loading', '로딩'], ['empty', '빈 결과'], ['network', '오류: 연결 끊김'], ['maintenance', '오류: 서버 점검'], ['saved', '저장 완료'],
+  ['invalid-day', '검증 오류: 없는 날짜'], ['future', '검증 오류: 미래 날짜'], ['incomplete', '검증 오류: 빈 입력'],
+  ['consent', '예외: 동의 없음'], ['guardian', '예외: 만 14세 미만'], ['unauthorized', '예외: 권한 없음(로그인 만료)'],
+  ['duplicate', '예외: 중복 저장'], ['confirm-delete', '삭제 확인'], ['deleted', '삭제 완료'],
+];
+const COMPONENTS = {
+  a: [['gauge', '계기판'], ['wheels', '생일 휠'], ['switch', '동의 스위치'], ['window', '측정창과 다섯 친구'], ['plates', '알림 판']],
+  b: [['egg', '알과 금'], ['keypad', '숫자 키패드'], ['chips', '시각 칩'], ['hatch', '깨우기 버튼'], ['born', '태어난 다섯 친구']],
+  c: [['map', '지도'], ['nodes', '자리 상태'], ['panel', '친구 패널'], ['sheet', '입력 서랍']],
+};
+function galleryState(key, id) {
+  const s = newState(); const now = new Date();
+  const fill = () => { s.birth = { ...SAMPLE_BIRTH }; s.digits = '19940312'; s.dateStr = '1994-03-12'; s.consent = true; };
+  const withResult = () => { fill(); s.result = { element: 'wood', pet: petForElement('wood') }; s.browse = 'wood'; };
+  const record = () => ({ id: `pet-${USERS[key]}`, userId: USERS[key], element: 'wood', pet: { ...PET_DEFINITIONS.wood }, createdAt: now.toISOString() });
+  const inputError = (birth, digits, dateStr) => {
+    s.birth = { ...birth, hour: null }; s.digits = digits; s.dateStr = dateStr; s.consent = true;
+    s.error = { ...validateBirth(s.birth, now), during: 'input' }; s.step = 'birth'; s.drawer = true;
+  };
+  switch (id) {
+    case 'loading': fill(); s.busy = 'meet'; s.step = 'hatch'; s.drawer = false; break;
+    case 'empty': fill(); s.result = { element: 'wood', pet: null }; s.step = 'hatch'; break;
+    case 'network': fill(); s.error = { code: 'NETWORK', during: 'meet' }; s.step = 'hatch'; s.drawer = true; break;
+    case 'maintenance': fill(); s.error = { code: 'MAINTENANCE', during: 'meet' }; s.step = 'hatch'; s.drawer = true; break;
+    case 'saved': withResult(); s.saved = record(); s.step = 'saved'; break;
+    case 'invalid-day': inputError({ year: 1994, month: 2, day: 30 }, '19940230', ''); break;
+    case 'future': { const y = now.getFullYear() + 1; inputError({ year: y, month: 1, day: 1 }, `${y}0101`, `${y}-01-01`); break; }
+    case 'incomplete': inputError({ year: 1994, month: null, day: null }, '1994', ''); break;
+    case 'consent': fill(); s.consent = false; s.error = { code: 'CONSENT_REQUIRED', during: 'input' }; s.step = 'consent'; s.drawer = true; break;
+    case 'guardian': {
+      const y = now.getFullYear() - 10;
+      s.birth = { year: y, month: 5, day: 5, hour: null }; s.digits = `${y}0505`; s.dateStr = `${y}-05-05`; s.consent = true;
+      s.error = { code: checkEligibility({ birth: s.birth, consent: true }, now).code, during: 'input' }; s.step = 'birth'; s.drawer = true; break;
+    }
+    case 'unauthorized': withResult(); s.error = { code: 'UNAUTHORIZED', during: 'save' }; s.step = 'meet'; break;
+    case 'duplicate': withResult(); s.error = { code: 'DUPLICATE', during: 'save' }; s.step = 'meet'; break;
+    case 'confirm-delete': withResult(); s.saved = record(); s.confirmDelete = true; s.step = 'saved'; break;
+    case 'deleted': s.notice = 'deleted'; s.step = 'deleted'; break;
+  }
+  return s;
+}
+const spec = (cap, note, body) => `<div class="spec"><h2 class="spec-cap">${cap}</h2><p class="spec-note">${note}</p>${body}</div>`;
+const item = (label, html) => `<div class="spec-item">${html}<span>${label}</span></div>`;
+function renderComponent(key, id) {
+  const s = newState();
+  if (key === 'a') {
+    if (id === 'gauge') return spec('계기판', '바늘은 다섯 눈금 중 하나에 멈춰요. 쉴 때는 흐리고, 재는 동안 좌우로 흔들려요.', `<div class="spec-stack">${aGauge(2, 'idle')}${aGauge(2, 'busy')}${aGauge(0, 'on')}</div>`);
+    if (id === 'wheels') return spec('생일 휠', '▲▼나 방향키로 한 칸, Page Up/Down으로 크게 움직여요. 시각은 "모름"을 지나 순환해요.', `<div class="spec-stack">${aWheels(s.birth, false)}${aWheels(SAMPLE_BIRTH, false)}${aWheels({ year: 1994, month: 2, day: 30, hour: 9 }, true)}</div>`);
+    if (id === 'switch') return spec('동의 스위치', '꺼진 상태, 켜진 상태, 동의 없이 재려 할 때의 강조예요.', `<div class="spec-stack">${aSwitch(false, false)}${aSwitch(true, false)}${aSwitch(false, true)}</div>`);
+    if (id === 'window') return spec('측정창과 다섯 친구', 'base.json의 다섯 친구를 그대로 보여 줘요.', `<div class="spec-stack">${aWindow(null)}${ELEMENT_ORDER.map((el) => aWindow({ element: el, pet: petForElement(el) })).join('')}</div>`);
+    if (id === 'plates') return spec('알림 판', '사선 무늬 판은 멈춰야 할 때, 초록 테두리 판은 완료를 알려요.', `<div class="spec-stack">${aPlate(msgFor({ code: 'NETWORK' }))}${aPlate({ title: '새싹이를 데려왔어요', body: '측정소 기록에 남겼어요.' }, true)}</div>`);
+  }
+  if (key === 'b') {
+    if (id === 'egg') return spec('알과 금', '질문에 답할 때마다 금이 한 줄씩 늘어 진행 정도를 보여 줘요.', `<div class="spec-row">${[0, 1, 2, 3, 4, 5].map((n) => item(`금 ${n}줄`, bEgg(n))).join('')}${item('흔들림', bEgg(3, true))}</div>`);
+    if (id === 'keypad') return spec('숫자 키패드', '여덟 자리를 차례로 채워요. 기기 키보드의 숫자와 Backspace도 받아요.', `${bDate('199403', false)}${bDate('19940230', true)}${bKeypad()}`);
+    if (id === 'chips') return spec('시각 칩', '열두 시진과 "모름" 중 하나를 골라요.', bChips(23));
+    if (id === 'hatch') return spec('깨우기 버튼', '길게 누르면 아래부터 노랗게 차오르고, 가득 차면 친구를 찾아요. Space나 Enter를 누르고 있어도 돼요.', `<div class="spec-row">${item('기본', bHatchButton(false))}</div>`);
+    if (id === 'born') return spec('태어난 다섯 친구', 'base.json의 다섯 친구예요.', `<div class="spec-row">${ELEMENT_ORDER.map((el) => item(`${PET_DEFINITIONS[el].name}, ${elLabel(el)}`, creature(el, 'sm'))).join('')}</div>${bBorn('wood')}`);
+  }
+  if (key === 'c') {
+    if (id === 'map') return spec('지도', '상생 순서로 다섯 자리를 이어요. 자리를 누르면 그 친구를 둘러봐요.', cMap({ ...s, browse: 'water' }));
+    if (id === 'nodes') {
+      const node = (el, cls, pin, pressed) => `<button type="button" class="c-node is-static el-${el}${cls}" aria-pressed="${pressed}">${EL_HANJA[el]}${pin}</button>`;
+      return spec('자리 상태', '기본, 둘러보는 중, 내 기운, 우리 집, 다른 자리를 흐리게 한 상태예요.', `<div class="spec-row">${item('기본', node('wood', '', '', false))}${item('둘러보는 중', node('fire', '', '', true))}${item('내 기운', node('earth', '', '<span class="c-pin">나</span>', false))}${item('우리 집', node('metal', '', '<span class="c-pin home">우리 집</span>', false))}${item('흐림', node('water', ' is-dim', '', false))}</div>`);
+    }
+    if (id === 'panel') return spec('친구 패널', '둘러볼 때와 내 자리를 찾았을 때 같은 패널에 문구만 바뀌어요.', `<div class="spec-stack">${cFriend('water', `${elLabel('water')} 자리의 친구`)}${cFriend('wood', `당신의 자리는 ${elLabel('wood')}예요`)}</div>`);
+    if (id === 'sheet') return spec('입력 서랍', '지도 위로 올라오는 입력 서랍이에요. 달력 입력이라 없는 날짜는 입력 단계에서 막혀요.', cSheet({ ...s, consent: false }, true));
+  }
+  return spec('없는 항목', '왼쪽 목록에서 다시 골라 주세요.', '');
+}
+const RENDER = { a: renderA, b: renderB, c: renderC };
+
+/* ═══════════════════ 11. 렌더 ═══════════════════ */
+
+const phoneEl = document.getElementById('phone');
+const screenEl = document.getElementById('screen');
+const panelEl = document.getElementById('panel');
+const liveEl = document.getElementById('live');
+
+function render() {
+  const active = document.activeElement;
+  const fid = active && phoneEl.contains(active) ? active.dataset.fid : null;
+  const key = ui.design;
+  phoneEl.className = `phone d-${key}`;
+  if (ui.tab === 'gallery') {
+    const [kind, id] = ui.gallery[key].split(':');
+    screenEl.innerHTML = kind === 'comp' ? renderComponent(key, id) : RENDER[key](galleryState(key, id));
+  } else {
+    screenEl.innerHTML = RENDER[key](states[key]);
+  }
+  if (fid) { const next = screenEl.querySelector(`[data-fid="${fid}"]`); if (next) next.focus(); }
+  const s = states[key];
+  liveEl.textContent = ui.tab !== 'flow' ? '' : s.busy ? `${busyLabel[s.busy]}이에요` : s.error ? msgFor(s.error).title : s.saved ? '친구를 저장했어요' : '';
+}
+
+const SERVER_TOGGLES = [
+  ['delay', '응답 지연', [['none', '없음'], ['short', '0.8초'], ['long', '3초']]],
+  ['failure', '요청 실패', [['none', '없음'], ['network', '연결 끊김'], ['server', '서버 오류']]],
+  ['health', '서버 상태', [['ok', '정상'], ['down', '점검 중']]],
+  ['session', '로그인', [['valid', '유효'], ['expired', '만료']]],
+  ['content', '친구 정보', [['ok', '있음'], ['missing', '없음']]],
+  ['existing', '기존 친구', [['no', '없음'], ['yes', '이미 있음']]],
+];
+function renderPanel() {
+  const key = ui.design; const d = DESIGNS[key];
+  const pressed = (v) => `aria-pressed="${ui.gallery[key] === v}"`;
+  let html = `<section class="sb-card"><h2>${key.toUpperCase()}. ${d.name}</h2><p>${d.line}</p></section>`;
+  if (ui.tab === 'gallery') {
+    html += `<section class="sb-card"><h2>컴포넌트</h2><div class="sb-list">${COMPONENTS[key].map(([id, label]) => `<button type="button" data-gal="comp:${id}" ${pressed(`comp:${id}`)}>${label}</button>`).join('')}</div>
+      <h2 class="sb-gap">상태와 예외</h2><div class="sb-list">${STATE_ITEMS.map(([id, label]) => `<button type="button" data-gal="state:${id}" ${pressed(`state:${id}`)}>${label}</button>`).join('')}</div>
+      <p class="sb-gap">갤러리 화면은 보기 전용이에요. 버튼을 눌러도 체험 진행 상태는 바뀌지 않아요.</p></section>`;
+  } else {
+    html += `<section class="sb-card"><h2>체험 도우미</h2><div class="sb-list"><button type="button" data-panel="sample">예시 생일 채우기 (1994년 3월 12일)</button><button type="button" data-panel="reset">이 시안 처음부터</button></div>
+      <p>시안을 바꿔도 시안마다 입력과 진행 상태가 그대로 남아요. 동의는 직접 선택해야 해요.</p></section>`;
+  }
+  html += `<section class="sb-card"><h2>가짜 서버</h2><p>체험 화면의 요청에 바로 적용돼요. 시안 세 개가 같은 서버를 써요.</p>${SERVER_TOGGLES.map(([k, label, opts]) =>
+    `<div class="sb-toggle"><span>${label}</span><div class="seg" role="group" aria-label="${label}">${opts.map(([v, t]) => `<button type="button" data-srv="${k}" data-val="${v}" aria-pressed="${server.config[k] === v}">${t}</button>`).join('')}</div></div>`).join('')}</section>`;
+  panelEl.innerHTML = html;
+}
+
+/* ═══════════════════ 12. 입력 처리 ═══════════════════ */
+
+const st = (key) => states[key];
+const ACTIONS = {
+  meet: (k) => meet(k),
+  save: (k) => save(k),
+  retry: (k) => retry(k),
+  relogin: (k) => relogin(k),
+  showMine: (k) => showMine(k),
+  delete: (k) => removeRecord(k),
+  askDelete: (k) => { st(k).confirmDelete = true; st(k).error = null; },
+  cancelDelete: (k) => { st(k).confirmDelete = false; },
+  reset: (k) => { states[k] = newState(); },
+  edit: (k) => {
+    const s = st(k); s.result = null; s.error = null;
+    if (k === 'b') s.step = 'birth';
+    if (k === 'c') s.drawer = true;
+  },
+  wheel: (k, d) => {
+    const s = st(k); const w = WHEELS.find((x) => x.k === d.k);
+    s.birth = { ...s.birth, [w.k]: wheelNext(w, s.birth[w.k], +d.dir) }; clearInputError(s);
+  },
+  'a-consent': (k) => { const s = st(k); s.consent = !s.consent; clearInputError(s); },
+  'b-consent': (k) => { const s = st(k); s.consent = true; s.error = null; s.notice = null; s.step = 'birth'; },
+  'b-decline': (k) => { st(k).error = { code: 'CONSENT_REQUIRED', during: 'input' }; },
+  'b-key': (k, d) => bKey(st(k), d.key),
+  'b-next': (k) => bNext(st(k)),
+  'b-hour': (k, d) => { const s = st(k); s.birth = { ...s.birth, hour: d.hour === 'null' ? null : +d.hour }; },
+  'b-next-hour': (k) => { st(k).step = 'hatch'; },
+  'b-back': (k) => { const s = st(k); s.error = null; s.result = null; s.step = B_STEPS[Math.max(0, B_STEPS.indexOf(s.step) - 1)]; },
+  'c-browse': (k, d) => { st(k).browse = d.el; },
+  'c-open': (k) => { const s = st(k); s.drawer = true; s.error = null; },
+  'c-close': (k) => { const s = st(k); if (!s.busy) { s.drawer = false; if (s.error && s.error.during !== 'save') s.error = null; } },
+};
+
+screenEl.addEventListener('click', (e) => {
+  const t = e.target.closest('[data-act]');
+  if (!t || ui.tab !== 'flow') return;
+  const fn = ACTIONS[t.dataset.act];
+  if (!fn) return;
+  const out = fn(ui.design, t.dataset);
+  if (!(out instanceof Promise)) render();
+});
+function onBind(e) {
+  const t = e.target.closest('[data-bind]');
+  if (!t || ui.tab !== 'flow') return;
+  const s = st(ui.design);
+  if (t.dataset.bind === 'c-date') { s.dateStr = t.value; s.birth = { ...s.birth, ...parseDateStr(t.value) }; }
+  if (t.dataset.bind === 'c-hour') s.birth = { ...s.birth, hour: t.value === '' ? null : +t.value };
+  if (t.dataset.bind === 'c-consent') s.consent = t.checked;
+  clearInputError(s);
+  render();
+}
+screenEl.addEventListener('change', onBind);
+
+// 시안 A 휠 키보드 조작
+screenEl.addEventListener('keydown', (e) => {
+  if (ui.tab !== 'flow') return;
+  const wheelEl = e.target.closest('[data-wheel]');
+  if (wheelEl && ui.design === 'a') {
+    const w = WHEELS.find((x) => x.k === wheelEl.dataset.wheel);
+    const dir = { ArrowUp: 1, ArrowDown: -1, PageUp: w.big, PageDown: -w.big }[e.key];
+    if (!dir) return;
+    e.preventDefault();
+    const s = st('a'); s.birth = { ...s.birth, [w.k]: wheelNext(w, s.birth[w.k], dir) }; clearInputError(s); render();
+  }
+});
+
+// 시안 B 깨우기: 길게 누르기
+let holdTimer = null;
+const holdMs = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--dur-hold')) || 1200;
+function startHold(btn) {
+  if (holdTimer || btn.disabled) return;
+  btn.classList.add('is-holding');
+  holdTimer = setTimeout(() => { holdTimer = null; btn.classList.remove('is-holding'); meet('b'); }, holdMs());
+}
+function cancelHold() {
+  if (holdTimer) { clearTimeout(holdTimer); holdTimer = null; }
+  const btn = screenEl.querySelector('.is-holding');
+  if (btn) btn.classList.remove('is-holding');
+}
+screenEl.addEventListener('pointerdown', (e) => {
+  const btn = e.target.closest('[data-hold]');
+  if (btn && ui.tab === 'flow') { e.preventDefault(); startHold(btn); }
+});
+['pointerup', 'pointerleave', 'pointercancel'].forEach((type) => screenEl.addEventListener(type, (e) => { if (e.target.closest('[data-hold]')) cancelHold(); }));
+screenEl.addEventListener('keydown', (e) => {
+  const btn = e.target.closest('[data-hold]');
+  if (!btn || ui.tab !== 'flow' || (e.key !== ' ' && e.key !== 'Enter')) return;
+  e.preventDefault();
+  if (!e.repeat) startHold(btn);
+});
+screenEl.addEventListener('keyup', (e) => { if (e.target.closest('[data-hold]') && (e.key === ' ' || e.key === 'Enter')) cancelHold(); });
+screenEl.addEventListener('contextmenu', (e) => { if (e.target.closest('[data-hold]')) e.preventDefault(); });
+
+// 시안 B 키패드: 기기 키보드 숫자 입력, 시안 C 서랍: Esc로 닫기
+document.addEventListener('keydown', (e) => {
+  if (ui.tab !== 'flow') return;
+  const tag = (e.target.tagName || '').toLowerCase();
+  if (ui.design === 'b' && st('b').step === 'birth' && tag !== 'input' && tag !== 'select') {
+    if (/^\d$/.test(e.key)) { bKey(st('b'), e.key); render(); }
+    else if (e.key === 'Backspace') { e.preventDefault(); bKey(st('b'), 'del'); render(); }
+  }
+  if (ui.design === 'c' && e.key === 'Escape' && st('c').drawer) { ACTIONS['c-close']('c'); render(); }
+});
+
+// 스토리북 외곽
+document.querySelector('.sb-top').addEventListener('click', (e) => {
+  const t = e.target.closest('button');
+  if (!t) return;
+  if (t.dataset.design) {
+    cancelHold();
+    ui.design = t.dataset.design;
+    document.querySelectorAll('[data-design]').forEach((b) => b.setAttribute('aria-pressed', String(b === t)));
+  } else if (t.dataset.tab) {
+    cancelHold();
+    ui.tab = t.dataset.tab;
+    document.querySelectorAll('[data-tab]').forEach((b) => b.setAttribute('aria-pressed', String(b === t)));
+  } else return;
+  renderPanel(); render();
+});
+panelEl.addEventListener('click', (e) => {
+  const t = e.target.closest('button');
+  if (!t) return;
+  const key = ui.design;
+  if (t.dataset.gal) ui.gallery[key] = t.dataset.gal;
+  else if (t.dataset.srv) {
+    server.config[t.dataset.srv] = t.dataset.val;
+    if (t.dataset.srv === 'existing') server.setExisting(t.dataset.val === 'yes');
+  } else if (t.dataset.panel === 'sample') {
+    const s = st(key);
+    s.birth = { ...SAMPLE_BIRTH }; s.digits = '19940312'; s.dateStr = '1994-03-12'; clearInputError(s);
+  } else if (t.dataset.panel === 'reset') states[key] = newState();
+  else return;
+  renderPanel(); render();
+});
+
+renderPanel();
+render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,748 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>타래온 · High Storybook</title>
+<style>
+:root {
+  --canvas: #e8e7ee; --ink: #24203a; --muted: #5e5670; --paper: #ffffff; --line: #cbc5d7;
+  --sans: "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --serif: "Nanum Myeongjo", "Batang", "AppleMyungjo", Georgia, serif;
+  --mono: ui-monospace, "Courier New", monospace;
+  --f-xs: 12px; --f-sm: 14px; --f-base: 16px; --f-action: 20px; --f-heading: 28px; --f-title: 36px; --f-mark: 80px;
+  --leading-tight: 1.1; --leading: 1.45; --leading-wide: 1.65;
+  --bold: 700; --heavy: 850; --tracking: -.045em;
+  --s0: 0; --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 20px; --s6: 24px; --s7: 32px;
+  --frame-width: 390px; --frame-height: 844px; --shell-width: 870px; --sidebar-width: 310px;
+  --control: 42px; --rule: 1px; --rule-strong: 2px; --zero: 0; --full: 100%; --half: 50%;
+  --layer-under: -1; --one-track: 1fr; --two-tracks: 2fr; --pair: 2; --third: 3; --r-a: 3px; --r-ticket: 14px; --r-frame: 28px; --r-stage: 112px; --pill: 999px;
+  --art-height: 212px; --tape-row: 118px;
+  --stage-angle: 16deg; --stage-angle-reverse: -16deg; --ring-end: 72%; --grid-step: 18px;
+  --shadow-frame: 0 18px 46px #322b462d; --shadow-a: inset 0 12px 36px #091c34ac;
+  --shadow-b: 0 7px 0 #ae603f; --shadow-c: 0 12px 24px #4c2a7130; --screen-glow: 0 0 30px #fff2b63d;
+}
+* { box-sizing: border-box; }
+body { margin: var(--s0); background: var(--canvas); color: var(--ink); font: var(--f-base)/var(--leading) var(--sans); }
+h1, h2, h3, p, dl, dd { margin: var(--s0); }
+button, input, select, summary { font: inherit; }
+button, summary, select { cursor: pointer; }
+button:disabled, fieldset:disabled { cursor: wait; }
+button:focus-visible, summary:focus-visible, input:focus-visible, select:focus-visible, [tabindex="-1"]:focus-visible {
+  outline: var(--rule-strong) solid currentColor; outline-offset: var(--s1);
+}
+[hidden] { display: none !important; }
+.shell { max-width: var(--shell-width); margin: auto; padding: var(--s7) var(--s4); display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: center; gap: var(--s7); }
+.sidebar { width: min(var(--full), var(--sidebar-width)); display: grid; gap: var(--s5); }
+.edition { font-size: var(--f-sm); color: var(--muted); font-weight: var(--bold); }
+h1 { font-size: var(--f-title); line-height: var(--leading-tight); font-weight: var(--heavy); letter-spacing: var(--tracking); margin: var(--s2) var(--s0); }
+.intro, .preview-help, .gallery-tools { color: var(--muted); font-size: var(--f-sm); }
+.controls { display: grid; gap: var(--s2); }
+.controls button, .tabs button, .gallery-tools button {
+  border: var(--rule) solid var(--line); border-radius: var(--r-ticket); background: var(--paper); color: var(--ink); min-height: var(--control); padding: var(--s2) var(--s3); text-align: left;
+}
+.controls button[aria-pressed="true"], .tabs button[aria-selected="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.controls button span { display: inline-block; margin-right: var(--s2); font-weight: var(--bold); }
+.tabs { display: flex; gap: var(--s2); }
+.gallery-tools { display: grid; gap: var(--s3); }
+.gallery-tools label { display: block; }
+.gallery-tools select { display: block; width: var(--full); min-height: var(--control); padding: var(--s2); color: var(--ink); background: var(--paper); border: var(--rule) solid var(--line); }
+.gallery-tools fieldset { border: var(--rule) solid var(--line); padding: var(--s2) var(--s3); }
+.gallery-tools output { display: block; overflow-wrap: anywhere; }
+.phone { width: min(var(--full), var(--frame-width)); height: var(--frame-height); border-radius: var(--r-frame); overflow: auto; overscroll-behavior: contain; box-shadow: var(--shadow-frame); background: var(--bg); color: var(--text); }
+.theme-a { --bg: #112e47; --surface: #183f58; --text: #e7f9f4; --sub: #b4d7dc; --signal: #9fe6d8; --result: #c4f8ef; --edge: #4b8193; --alert: #ffe2b9; }
+.theme-b { --bg: #ffd49f; --surface: #2d1b20; --text: #3e211f; --sub: #6f382d; --signal: #8b3329; --result: #fff2b6; --edge: #b97456; --alert: #fff2b6; }
+.theme-c { --bg: #f1e7ff; --surface: #fff8ff; --text: #402661; --sub: #684f80; --signal: #613c8f; --result: #fef8ff; --edge: #bb9fda; --alert: #6a295c; }
+.scene { min-height: var(--frame-height); padding: var(--s6); display: flex; flex-direction: column; gap: var(--s4); }
+.preview-static button, .preview-static input, .preview-static select { pointer-events: none; }
+.mast { display: flex; align-items: center; justify-content: space-between; gap: var(--s2); font-weight: var(--bold); font-size: var(--f-sm); }
+.mast p { color: var(--sub); }
+.scene h2 { font-size: var(--f-heading); line-height: var(--leading-tight); letter-spacing: var(--tracking); }
+.scene h3 { font-size: var(--f-action); line-height: var(--leading-tight); }
+.scene small, .annotation { color: var(--sub); font-size: var(--f-xs); line-height: var(--leading-wide); }
+.stack { display: grid; gap: var(--s3); }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); }
+.field { display: grid; gap: var(--s1); font-size: var(--f-sm); font-weight: var(--bold); }
+.field input, .field select { min-width: var(--s0); width: var(--full); min-height: var(--control); padding: var(--s2); background: var(--bg); border: var(--rule) solid var(--edge); color: var(--text); }
+.check { display: flex; align-items: flex-start; gap: var(--s2); font-size: var(--f-sm); cursor: pointer; }
+.check input { margin: var(--s1) var(--s0); accent-color: var(--signal); }
+.action, .quiet { min-height: var(--control); border: var(--rule) solid var(--signal); padding: var(--s2) var(--s3); background: var(--signal); color: var(--bg); text-align: center; font-weight: var(--bold); }
+.quiet { background: transparent; color: var(--text); }
+.action:focus-visible { outline-color: var(--text); }
+.action:disabled, .quiet:disabled { border-style: dashed; }
+.notice { display: grid; gap: var(--s1); font-size: var(--f-sm); padding: var(--s3); }
+.notice p { line-height: var(--leading-wide); }
+.notice [data-action] { justify-self: start; }
+.tray { padding: var(--s3); display: grid; gap: var(--s2); }
+.tray > p { font-size: var(--f-sm); }
+.control-group { margin: var(--s0); border: var(--zero); padding: var(--s0); min-width: var(--zero); display: grid; gap: var(--s3); }
+.pet-copy { display: grid; gap: var(--s1); }
+.pet-copy p { font-size: var(--f-sm); }
+.sign { font: var(--f-mark)/var(--leading-tight) var(--serif); }
+.a .mast { border-bottom: var(--rule) solid var(--edge); padding-bottom: var(--s2); }
+.a .plate {
+  min-height: var(--art-height); display: grid; grid-template-columns: auto minmax(var(--zero), var(--one-track)); align-items: center; gap: var(--s3);
+  padding: var(--s4); color: var(--result); border: var(--rule) solid var(--edge); box-shadow: var(--shadow-a);
+  background-color: var(--surface);
+  background-image: linear-gradient(var(--edge) var(--rule), transparent var(--rule)), linear-gradient(to right, var(--edge) var(--rule), transparent var(--rule));
+  background-size: var(--grid-step) var(--grid-step);
+}
+.a .plate-mark {
+  min-width: var(--tape-row); min-height: var(--tape-row); display: grid; place-items: center; border-radius: var(--half);
+  border: var(--rule) solid var(--signal); background: var(--bg); text-align: center;
+}
+.a .plate-caption { background: var(--bg); padding: var(--s2); }
+.a .notice, .a .tray { border-left: var(--rule-strong) solid var(--signal); background: var(--surface); }
+.a .notice[data-tone="error"] { border-color: var(--alert); }
+.a .action, .a .quiet, .a .field input { border-radius: var(--r-a); }
+.b .scene { gap: var(--s3); }
+.b .radio { background: var(--signal); color: var(--result); border-radius: var(--r-frame); padding: var(--s4); box-shadow: var(--shadow-b); display: grid; gap: var(--s3); }
+.b .readout {
+  background: var(--surface); color: var(--result); min-height: var(--tape-row); border-radius: var(--r-ticket);
+  padding: var(--s3) var(--s4); display: grid; align-content: center; gap: var(--s2);
+}
+.b .readout .sign { font: var(--f-heading)/var(--leading-tight) var(--serif); text-shadow: var(--screen-glow); }
+.b .readout > div:first-child { font-size: var(--f-xs); }
+.b .radio .field { color: var(--result); }
+.b .digits { font: var(--f-action)/var(--leading) var(--mono); letter-spacing: var(--tracking); }
+.b .radio input { border-radius: var(--r-a); background: var(--surface); color: var(--result); }
+.b .keypad { display: grid; grid-template-columns: repeat(var(--third), minmax(var(--zero), var(--one-track))); gap: var(--s2); }
+.b .keypad button { padding: var(--s1); border-radius: var(--pill); min-height: var(--control); background: var(--bg); color: var(--text); border: var(--zero); }
+.b .action, .b .quiet { border-radius: var(--pill); }
+.b .notice { background: var(--surface); color: var(--alert); border-radius: var(--r-ticket); }
+.b .notice .quiet { color: var(--alert); border-color: currentColor; }
+.b .tray { border-top: var(--rule-strong) dashed var(--edge); }
+.c .scene { text-align: center; }
+.c h2 { font-family: var(--serif); }
+.c .stage {
+  isolation: isolate; overflow: hidden; position: relative; min-height: var(--art-height); display: grid; place-content: center; gap: var(--s2);
+  padding: var(--s5); background: var(--signal); color: var(--result); border-radius: var(--r-stage) var(--r-stage) var(--r-ticket) var(--r-ticket); box-shadow: var(--shadow-c);
+}
+.c .stage::before, .c .stage::after {
+  content: ""; position: absolute; z-index: var(--layer-under); inset-block: var(--zero);
+  width: var(--half); background: repeating-linear-gradient(var(--stage-angle), var(--text), var(--text) var(--grid-step), var(--signal) var(--grid-step), var(--signal) var(--ring-end));
+}
+.c .stage::before { inset-inline-start: var(--zero); transform: skewX(var(--stage-angle-reverse)); transform-origin: top left; }
+.c .stage::after { inset-inline-end: var(--zero); transform: skewX(var(--stage-angle)); transform-origin: top right; }
+.c .stage > * { position: relative; }
+.c .ticket { background: var(--surface); border-radius: var(--r-ticket); padding: var(--s4); border: var(--rule-strong) dashed var(--edge); text-align: left; }
+.c .ticket .mast { margin-bottom: var(--s2); }
+.c .dates { display: grid; grid-template-columns: minmax(var(--zero), var(--two-tracks)) repeat(var(--pair), minmax(var(--zero), var(--one-track))); gap: var(--s2); }
+.c .action, .c .quiet, .c .field select { border-radius: var(--r-ticket); }
+.c .notice { background: var(--surface); border-block: var(--rule) solid var(--edge); }
+.c .notice[data-tone="error"] { color: var(--alert); }
+.c .notice [data-action] { justify-self: center; }
+.c .tray { background: var(--surface); border-radius: var(--r-ticket); text-align: left; }
+</style>
+</head>
+<body>
+<main class="shell">
+  <aside class="sidebar" aria-label="스토리북 컨트롤">
+    <header>
+      <p class="edition">타래온 / high</p>
+      <h1>친구가 태어나는 순간</h1>
+      <p class="intro">생일에서 기운을 찾아 첫 친구를 만나고 저장하는 세 가지 경험.</p>
+    </header>
+    <div class="controls" role="group" aria-label="시안">
+      <button type="button" data-design="a" aria-pressed="true"><span>A</span> 기운 인화실</button>
+      <button type="button" data-design="b" aria-pressed="false"><span>B</span> 작은 친구 방송국</button>
+      <button type="button" data-design="c" aria-pressed="false"><span>C</span> 한지 극장</button>
+    </div>
+    <div class="tabs" role="tablist" aria-label="보기">
+      <button type="button" role="tab" id="flow-tab" data-tab="flow" aria-selected="true" aria-controls="preview">체험</button>
+      <button type="button" role="tab" id="gallery-tab" data-tab="gallery" aria-selected="false" aria-controls="preview" tabindex="-1">갤러리</button>
+    </div>
+    <div id="gallery-tools" class="gallery-tools" hidden>
+      <label for="specimen">컴포넌트 또는 상태</label>
+      <select id="specimen">
+        <optgroup label="컴포넌트">
+          <option value="input">생일 입력</option><option value="consent">동의</option>
+          <option value="friend">친구 결과</option><option value="archive">기록 관리</option>
+        </optgroup>
+        <optgroup label="상태">
+          <option value="loading">로딩</option><option value="empty">빈 결과</option>
+          <option value="offline">연결 오류</option><option value="server">서버 오류</option>
+          <option value="saved">저장 완료</option><option value="invalid">날짜 검증 오류</option>
+          <option value="consentRequired">동의 없음</option><option value="age">연령 보호</option>
+          <option value="auth">권한 없음</option><option value="duplicate">중복 저장</option>
+          <option value="confirm">삭제 확인</option><option value="deleted">삭제 완료</option>
+        </optgroup>
+      </select>
+      <fieldset>
+        <legend>체험에 적용할 응답</legend>
+        <label><input type="checkbox" id="slow"> 지연</label>
+        <label for="fault">실패 모드</label>
+        <select id="fault">
+          <option value="">정상</option><option value="offline">연결 끊김</option>
+          <option value="server">서버 오류</option><option value="empty">빈 결과</option>
+          <option value="auth">세션 만료</option>
+        </select>
+      </fieldset>
+      <button type="button" id="check-health">가짜 서버 상태 확인</button>
+      <output id="health" aria-live="polite"></output>
+    </div>
+    <p class="preview-help">실제 생일 대신 예시 생일을 사용해 보세요. 시안마다 체험 기록을 따로 유지하며 새로고침하면 초기화됩니다.</p>
+  </aside>
+  <section id="preview" class="phone theme-a" role="tabpanel" aria-labelledby="flow-tab">
+    <div id="scene"></div>
+  </section>
+</main>
+<script>
+'use strict';
+// 원본: packages/content/pet_definitions/base.json
+const PETS = {
+  "wood": { "id": "sprout", "name": "새싹이", "keywords": ["성장", "호기심", "창의성"] },
+  "fire": { "id": "ember", "name": "불씨", "keywords": ["열정", "활력", "표현"] },
+  "earth": { "id": "pebble", "name": "몽돌", "keywords": ["안정", "포용", "신뢰"] },
+  "metal": { "id": "crystal", "name": "결정", "keywords": ["질서", "집중", "결단"] },
+  "water": { "id": "dew", "name": "이슬", "keywords": ["유연함", "지혜", "감수성"] }
+};
+
+// 원본: services/api/app/main.py — HealthResponse 및 health()
+function health() {
+  return { status: 'ok' };
+}
+
+// 원본 콘텐츠: packages/content/pet_definitions/base.json — 오행 키를 그대로 조회한다.
+function findPet(element) {
+  return Object.hasOwn(PETS, element) ? PETS[element] : null;
+}
+
+const ELEMENTS = {
+  wood: ['木', '목'], fire: ['火', '화'], earth: ['土', '토'], metal: ['金', '금'], water: ['水', '수']
+};
+const DEMO_BIRTHDAY = '1994-05-21';
+const AGE_REFERENCE = '2026-12-15';
+const MIN_BIRTHDAY = '1900-01-01';
+const NAMES = { a: '기운 인화실', b: '작은 친구 방송국', c: '한지 극장' };
+
+function newJourney() {
+  return {
+    birthday: '', digits: '', dateParts: ['', '', ''], consent: false,
+    step: 'entry', result: null, record: null, signedIn: false,
+    status: '', pending: '', confirm: false, archive: false
+  };
+}
+
+const journeys = { a: newJourney(), b: newJourney(), c: newJourney() };
+const sessions = new Set();
+const records = new Map();
+const serverModes = { slow: false, fault: '' };
+
+function fail(code) {
+  throw new Error(code);
+}
+
+// high 시연 전용 날짜·연령·오행 규칙. 원본 사주 엔진은 개발 계획 단계다.
+function birthdayElement(birthday) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(birthday)) fail('invalid');
+  const date = new Date(birthday + 'T00:00:00Z');
+  if (Number.isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== birthday ||
+      birthday < MIN_BIRTHDAY || birthday > AGE_REFERENCE) fail('invalid');
+
+  const birthYear = Number(birthday.slice(0, 4));
+  const currentYear = Number(AGE_REFERENCE.slice(0, 4));
+  const beforeBirthday = AGE_REFERENCE.slice(5) < birthday.slice(5);
+  if (currentYear - birthYear - Number(beforeBirthday) < 14) fail('age');
+
+  return ['water', 'fire', 'earth', 'metal', 'wood'][birthYear % 5];
+}
+
+async function simulate(operation, request = {}) {
+  const { slow, fault } = serverModes;
+  await new Promise(resolve => setTimeout(resolve, slow ? 2000 : 320));
+  if (fault === 'offline' || fault === 'server') fail(fault);
+
+  const { channel, birthday, consent, result } = request;
+  switch (operation) {
+    case 'health':
+      return health();
+    case 'find': {
+      if (!consent) fail('consentRequired');
+      const element = birthdayElement(birthday);
+      const pet = fault === 'empty' ? null : findPet(element);
+      if (!pet) fail('empty');
+      return { element, pet };
+    }
+    case 'sign-in':
+      sessions.add(channel);
+      return true;
+    case 'save':
+    case 'delete':
+      if (fault === 'auth') sessions.delete(channel);
+      if (!sessions.has(channel)) fail('auth');
+      if (operation === 'delete') {
+        records.delete(channel);
+        sessions.delete(channel);
+        return null;
+      }
+      if (records.has(channel)) fail('duplicate');
+      if (!consent) fail('consentRequired');
+      if (!result) fail('empty');
+      if (birthdayElement(birthday) !== result.element) fail('invalid');
+      records.set(channel, { ...result.pet, keywords: [...result.pet.keywords] });
+      return records.get(channel);
+  }
+}
+
+const MESSAGES = {
+  loading: ['처리 중이에요', '가짜 서버 응답을 기다리고 있어요.'],
+  empty: ['친구를 찾지 못했어요', '예시 생일을 채우고 다시 찾아보세요.'],
+  offline: ['연결이 끊겼어요', '갤러리의 응답을 정상으로 바꾸고 다시 시도하세요.'],
+  server: ['서버가 응답하지 못했어요', '갤러리의 응답을 정상으로 바꾸고 다시 시도하세요.'],
+  saved: ['첫 친구를 저장했어요', '기록 관리에서 저장한 친구를 다시 보거나 지울 수 있어요.'],
+  invalid: ['생일을 확인해 주세요', '1900년부터 2026년 12월 15일까지 실제 달력에 있는 날짜를 넣어 주세요.'],
+  consentRequired: ['생일 사용에 동의해 주세요', '친구를 찾는 데 생일을 사용한다는 안내를 확인해 주세요.'],
+  age: ['보호자 확인이 필요해요', '이 시연에서는 만 14세 미만의 친구 찾기와 저장을 진행할 수 없어요.'],
+  auth: ['저장 권한이 필요해요', '갤러리의 세션 만료 모드를 끈 뒤 데모 로그인하고 다시 시도하세요.'],
+  duplicate: ['이미 저장한 친구가 있어요', '기록 관리에서 먼저 저장한 친구를 확인하세요.'],
+  confirm: ['친구 기록을 삭제할까요?', '저장한 친구와 현재 생일 입력, 동의가 함께 지워져요.'],
+  deleted: ['친구 기록을 삭제했어요', '생일과 동의를 초기화했어요.'],
+  withdrawn: ['생일 사용 동의를 철회했어요', '입력과 조회 결과를 지웠어요. 저장한 친구는 기록 관리에서 지울 수 있어요.'],
+  signedIn: ['데모 로그인했어요', '친구를 저장하거나 기록을 삭제할 수 있어요.']
+};
+
+let design = 'a';
+let tab = 'flow';
+let galleryState = newJourney();
+const phone = document.getElementById('preview');
+const scene = document.getElementById('scene');
+const galleryTools = document.getElementById('gallery-tools');
+const specimen = document.getElementById('specimen');
+
+function action(label, name, quiet = false) {
+  return `<button type="button" class="${quiet ? 'quiet' : 'action'}" data-action="${name}">${label}</button>`;
+}
+
+function notice(s, channel) {
+  const code = s.pending ? 'loading' : s.confirm ? 'confirm' : s.status;
+  if (!code || !MESSAGES[code]) return '';
+  const [title, detail] = MESSAGES[code];
+  const prefix = { a: '작업대', b: '수신창', c: s.archive ? '보관함' : '무대' };
+  const errorCodes = ['offline', 'server', 'invalid', 'consentRequired', 'age', 'auth', 'duplicate'];
+  const isError = errorCodes.includes(code);
+  const buttons = code === 'confirm' ?
+    `<div class="row">${action('삭제 확인', 'delete')}${action('취소', 'cancel', true)}</div>` : '';
+  return `<div class="notice" id="scene-notice" role="status" tabindex="-1" data-tone="${isError ? 'error' : 'normal'}">
+    <p><strong>${prefix[channel]} / ${title}</strong></p><p>${detail}</p>${buttons}
+  </div>`;
+}
+
+function consent(s, affirmative = '생일 사용에 동의해요') {
+  return `<div class="stack">
+    <p class="annotation" id="consent-purpose">친구를 찾는 동안 생일을 사용해요. 저장 기록에는 친구 정보만 담겨요.</p>
+    <label class="check"><input id="consent-check" type="checkbox" aria-describedby="consent-purpose" ${s.consent ? 'checked' : ''}> ${affirmative}</label>
+  </div>`;
+}
+
+function petCopy(pet) {
+  return `<div class="pet-copy"><h3>${pet.name}</h3><p>${pet.keywords.join(' · ')}</p></div>`;
+}
+
+function saveControls(s, label) {
+  return `<div class="row">
+    ${s.signedIn ? action(label, 'save') : action('데모 로그인', 'sign-in')}
+  </div>`;
+}
+
+function archiveContents(s, channel) {
+  const labels = { a: '인화 기록', b: '녹음함', c: '보관함' };
+  return `<section class="tray" aria-label="${labels[channel]}">
+    <h3>${labels[channel]}</h3>
+    ${s.record ? petCopy(s.record) : '<p>아직 저장한 친구가 없어요.</p>'}
+    ${s.record ? `<div class="row">${s.signedIn ? action('친구 기록 삭제', 'confirm', true) : action('삭제하려면 데모 로그인', 'sign-in')}</div>` : ''}
+  </section>`;
+}
+
+function plate(result) {
+  return `<div class="plate">
+    <span class="plate-mark sign" ${result ? `aria-label="${ELEMENTS[result.element][1]}"` : 'aria-hidden="true"'}>${result ? ELEMENTS[result.element][0] : '＋'}</span>
+    <div class="plate-caption">${result ? petCopy(result.pet) : '<p>인화를 기다리는 종이</p>'}</div>
+  </div>`;
+}
+
+function dateField(s) {
+  return `<label class="field" for="birthday">생일
+    <input id="birthday" type="date" min="${MIN_BIRTHDAY}" max="${AGE_REFERENCE}" value="${s.birthday}">
+  </label>`;
+}
+
+function drawA(s, part) {
+  if (part === 'input') return dateField(s);
+  if (part === 'consent') return consent(s);
+  if (part === 'friend') return plate(s.result);
+  if (part === 'archive') return archiveContents(s, 'a');
+  return `<header class="mast"><span>타래온 인화실</span><p>${s.record ? '보관 완료' : '인화 작업대'}</p></header>
+    <h2>내 기운을<br>종이에 담아요.</h2>
+    ${plate(s.result)}
+    ${notice(s, 'a')}
+    <fieldset class="control-group" aria-label="인화 조작" ${s.pending || s.confirm ? 'disabled' : ''}>
+      ${dateField(s)}
+      <div class="row">${action('예시 생일', 'example', true)}</div>
+      ${consent(s)}
+      <div class="row">${action(s.result ? '다시 인화' : '친구 인화하기', 'find')}</div>
+      ${s.result ? saveControls(s, '인화물 저장') : ''}
+      ${archiveContents(s, 'a')}
+    </fieldset>`;
+}
+
+function keypad(s) {
+  const keys = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '지움', '0', '예시'];
+  return `<div class="radio">
+    <label class="field" for="digits">생일 여덟 자리
+      <input id="digits" class="digits" type="text" inputmode="numeric" maxlength="8" autocomplete="off" placeholder="YYYYMMDD" value="${s.digits}">
+    </label>
+    <div class="keypad">${keys.map(key =>
+      `<button type="button" data-key="${key}" ${key === '지움' ? 'aria-label="마지막 숫자 지우기"' : ''}>${key}</button>`
+    ).join('')}</div>
+  </div>`;
+}
+
+function readout(s) {
+  const { result, digits } = s;
+  return `<section class="readout" aria-label="라디오 표시창">
+    <div>${result ? '수신한 기운' : '수신 대기'}</div>
+    ${result ? `<span class="sign">${ELEMENTS[result.element][0]} / ${ELEMENTS[result.element][1]}</span>${petCopy(result.pet)}` :
+      `<p class="digits">${digits.padEnd(8, '·')}</p>`}
+  </section>`;
+}
+
+function drawB(s, part) {
+  if (part === 'input') return keypad(s);
+  if (part === 'consent') return consent(s, '생일로 기운을 수신할게요');
+  if (part === 'friend') return readout(s);
+  if (part === 'archive') return archiveContents(s, 'b');
+  let content;
+  if (s.step === 'entry') {
+    content = `<h2>생일 주파수를 맞춰요.</h2>${keypad(s)}${action('생일 입력 완료', 'permission')}`;
+  } else if (s.step === 'permission') {
+    content = `<h2>수신을 시작할까요?</h2>${readout(s)}${consent(s, '생일로 기운을 수신할게요')}
+      <div class="row">${action('기운 수신', 'find')}${action('생일 다시 입력', 'entry', true)}</div>`;
+  } else {
+    content = `<h2>친구의 신호가 잡혔어요.</h2>${readout(s)}${saveControls(s, '녹음함에 저장')}
+      <div class="row">${action('다른 생일 입력', 'entry', true)}${action('동의 철회', 'withdraw', true)}</div>`;
+  }
+  return `<header class="mast"><span>작은 친구 방송국</span>${action(s.archive ? '수신기로' : '녹음함', 'archive', true)}</header>
+    ${notice(s, 'b')}
+    <fieldset class="control-group" aria-label="라디오 조작" ${s.pending || s.confirm ? 'disabled' : ''}>
+      ${s.archive ? archiveContents(s, 'b') : content}
+    </fieldset>`;
+}
+
+function selectDate(values) {
+  const units = [
+    { field: 'year', label: '연도', count: Number(AGE_REFERENCE.slice(0, 4)) - 1899, first: Number(AGE_REFERENCE.slice(0, 4)), delta: -1 },
+    { field: 'month', label: '월', count: 12, first: 1, delta: 1 },
+    { field: 'day', label: '일', count: 31, first: 1, delta: 1 }
+  ];
+  return `<div class="dates">${units.map(({ field, label, count, first, delta }, index) => {
+    const options = Array.from({ length: count }, (_, position) => {
+      const value = String(first + position * delta).padStart(index === 0 ? 4 : 2, '0');
+      return `<option value="${value}" ${values[index] === value ? 'selected' : ''}>${value}</option>`;
+    });
+    return `<label class="field" for="${field}">${label}<select id="${field}" data-date="${index}"><option value="">선택</option>${options.join('')}</select></label>`;
+  }).join('')}</div>`;
+}
+
+function stage(result) {
+  return `<section class="stage" aria-label="공연 무대">
+    ${result ? `<span class="sign">${ELEMENTS[result.element][0]}</span>${petCopy(result.pet)}` :
+      '<h2>아직 만나지 못한<br>친구를 위한 무대</h2>'}
+  </section>`;
+}
+
+function drawC(s, part) {
+  if (part === 'input') return selectDate(s.dateParts);
+  if (part === 'consent') return `<div class="ticket">${consent(s, '동의하고 입장할게요')}</div>`;
+  if (part === 'friend') return stage(s.result);
+  if (part === 'archive') return archiveContents(s, 'c');
+  const ticket = s.consent ?
+    `<p class="mast">생일을 담은 입장권</p>${selectDate(s.dateParts)}
+      <div class="row">${action('예시 생일', 'example', true)}${action('무대 열기', 'find')}</div>
+      <div class="row">${action('동의 철회', 'withdraw', true)}</div>` :
+    `<p class="mast">입장 전 확인</p>${consent(s, '동의하고 입장할게요')}`;
+  return `<header class="mast"><span>타래온 한지 극장</span>${action(s.archive ? '객석' : '보관함', 'archive', true)}</header>
+    ${s.archive ? '' : stage(s.result)}
+    ${notice(s, 'c')}
+    <fieldset class="control-group" aria-label="극장 조작" ${s.pending || s.confirm ? 'disabled' : ''}>
+      ${s.archive ? `${archiveContents(s, 'c')}${s.result ? saveControls(s, '등장인물 보관') : ''}` :
+        s.result ? `<div class="row">${action('보관함 열기', 'archive')}${action('입장권 다시 쓰기', 'entry', true)}${action('동의 철회', 'withdraw', true)}</div>` :
+        `<div class="ticket stack">${ticket}</div>`}
+    </fieldset>`;
+}
+
+const DRAW = { a: drawA, b: drawB, c: drawC };
+const COMPONENTS = ['input', 'consent', 'friend', 'archive'];
+
+function changeGallery(kind) {
+  const state = newJourney();
+  const examples = { invalid: '2026-12-16', age: '2016-05-21', deleted: '' };
+  state.birthday = Object.hasOwn(examples, kind) ? examples[kind] : DEMO_BIRTHDAY;
+  state.dateParts = state.birthday ? state.birthday.split('-') : ['', '', ''];
+  state.digits = state.dateParts.join('');
+  state.consent = !['consent', 'consentRequired', 'deleted'].includes(kind);
+  if (['friend', 'archive', 'saved', 'confirm', 'duplicate'].includes(kind)) {
+    state.result = { element: 'wood', pet: findPet('wood') };
+    state.step = 'result';
+  }
+  if (['archive', 'saved', 'confirm', 'duplicate'].includes(kind)) {
+    state.record = findPet('wood');
+    state.archive = true;
+    state.signedIn = true;
+  }
+  if (['loading', 'empty', 'offline', 'server', 'invalid', 'consentRequired', 'age'].includes(kind)) {
+    state.step = 'permission';
+  }
+  state.pending = kind === 'loading' ? 'find' : '';
+  state.confirm = kind === 'confirm';
+  state.status = Object.hasOwn(MESSAGES, kind) ? kind : '';
+  galleryState = state;
+}
+
+function render({ resetScroll = false, focusStatus = false } = {}) {
+  const atGallery = tab === 'gallery';
+  const part = specimen.value;
+  const state = atGallery ? galleryState : journeys[design];
+  const previous = document.activeElement;
+  const key = previous && scene.contains(previous) ? previous.dataset.key : null;
+  phone.className = 'phone theme-' + design;
+  phone.setAttribute('aria-labelledby', tab + '-tab');
+  galleryTools.hidden = !atGallery;
+
+  const component = atGallery && COMPONENTS.includes(part);
+  const content = component ?
+    `<header class="mast"><span>${NAMES[design]}</span><p>갤러리</p></header>
+      ${DRAW[design](state, part)}` :
+    DRAW[design](state, '');
+  const fixedPreview = atGallery && (!component || part === 'archive');
+  scene.innerHTML = `<div class="${design}${fixedPreview ? ' preview-static' : ''}"><div class="scene">${content}</div></div>`;
+  if (fixedPreview) {
+    for (const control of scene.querySelectorAll('button, input, select')) control.disabled = true;
+  }
+  if (resetScroll) phone.scrollTop = 0;
+  if (focusStatus) {
+    const message = document.getElementById('scene-notice');
+    const nextFocus = message || scene.querySelector('h2');
+    if (nextFocus) {
+      nextFocus.tabIndex = -1;
+      nextFocus.focus();
+    }
+  } else if (key) {
+    [...scene.querySelectorAll('[data-key]')].find(button => button.dataset.key === key)?.focus({ preventScroll: true });
+  }
+}
+
+function changeInput(state, value) {
+  state.birthday = value;
+  state.result = null;
+  state.status = '';
+}
+
+function example(state) {
+  changeInput(state, DEMO_BIRTHDAY);
+  state.dateParts = DEMO_BIRTHDAY.split('-');
+  state.digits = state.dateParts.join('');
+}
+
+function revoke(state) {
+  state.consent = false;
+  changeInput(state, '');
+  state.digits = '';
+  state.dateParts = ['', '', ''];
+  state.step = 'entry';
+  state.status = 'withdrawn';
+}
+
+async function transact(state, channel, operation) {
+  state.pending = operation;
+  state.status = '';
+  state.confirm = false;
+  if (operation === 'find') state.result = null;
+  render({ focusStatus: true });
+
+  try {
+    const value = await simulate(operation, { ...state, channel });
+    switch (operation) {
+      case 'find':
+        state.result = value;
+        state.step = 'result';
+        break;
+      case 'sign-in':
+        state.signedIn = value;
+        state.status = 'signedIn';
+        break;
+      case 'save':
+        state.record = value;
+        state.status = 'saved';
+        break;
+      case 'delete':
+        Object.assign(state, newJourney(), { status: 'deleted' });
+        break;
+    }
+  } catch (error) {
+    state.status = Object.hasOwn(MESSAGES, error.message) ? error.message : 'server';
+    if (state.status === 'auth') state.signedIn = false;
+  } finally {
+    state.pending = '';
+    if (tab === 'flow' && design === channel) render({ focusStatus: true });
+  }
+}
+
+scene.addEventListener('input', event => {
+  const state = tab === 'gallery' ? galleryState : journeys[design];
+  const input = event.target;
+  if (input.id === 'digits') {
+    state.digits = input.value.replace(/\D/g, '').slice(0, 8);
+    input.value = state.digits;
+    changeInput(state, '');
+  }
+  if (input.id === 'birthday') {
+    const hadResult = Boolean(state.result || state.status);
+    changeInput(state, input.value);
+    if (hadResult) {
+      render();
+      document.getElementById('birthday')?.focus({ preventScroll: true });
+    }
+  }
+});
+
+scene.addEventListener('change', event => {
+  const state = tab === 'gallery' ? galleryState : journeys[design];
+  const input = event.target;
+  if (input.id === 'consent-check') {
+    if (input.checked) {
+      state.consent = true;
+      if (state.status === 'consentRequired' || state.status === 'withdrawn') state.status = '';
+    } else {
+      revoke(state);
+    }
+    if (tab === 'flow') {
+      render();
+      const next = document.getElementById('consent-check') || document.getElementById('year');
+      next?.focus({ preventScroll: true });
+    }
+  }
+  if (input.dataset.date !== undefined) {
+    state.dateParts[Number(input.dataset.date)] = input.value;
+    changeInput(state, state.dateParts.join('-'));
+  }
+});
+
+scene.addEventListener('click', event => {
+  const button = event.target.closest('button');
+  if (!button) return;
+  const atGallery = tab === 'gallery';
+  const state = atGallery ? galleryState : journeys[design];
+  if (state.pending) return;
+  const { key, action: command } = button.dataset;
+
+  if (key) {
+    if (key === '예시') example(state);
+    else {
+      state.digits = key === '지움' ? state.digits.slice(0, -1) : (state.digits + key).slice(0, 8);
+      changeInput(state, '');
+    }
+    const input = document.getElementById('digits');
+    if (input) input.value = state.digits;
+    return;
+  }
+  if (atGallery) return;
+  if (state.confirm && !['delete', 'cancel'].includes(command)) return;
+  if (['find', 'sign-in', 'save', 'delete'].includes(command)) {
+    if (command === 'delete' && !state.confirm) return;
+    transact(state, design, command);
+    return;
+  }
+  switch (command) {
+    case 'permission':
+      if (state.digits.length !== 8) {
+        state.status = 'invalid';
+        break;
+      }
+      changeInput(state, state.digits.slice(0, 4) + '-' + state.digits.slice(4, 6) + '-' + state.digits.slice(6));
+      state.step = 'permission';
+      break;
+    case 'archive':
+      state.archive = !state.archive;
+      break;
+    case 'entry':
+      state.step = 'entry';
+      state.result = null;
+      state.status = '';
+      break;
+    case 'example':
+      example(state);
+      break;
+    case 'withdraw':
+      revoke(state);
+      break;
+    case 'confirm':
+      state.confirm = true;
+      break;
+    case 'cancel':
+      state.confirm = false;
+      break;
+    default:
+      return;
+  }
+  render({ focusStatus: command !== 'example' });
+  if (command === 'example') scene.querySelector('[data-action="example"]')?.focus({ preventScroll: true });
+});
+
+const designButtons = [...document.querySelectorAll('[data-design]')];
+for (const button of designButtons) {
+  button.addEventListener('click', () => {
+    design = button.dataset.design;
+    designButtons.forEach(choice => choice.setAttribute('aria-pressed', String(choice === button)));
+    if (tab === 'gallery') changeGallery(specimen.value);
+    render({ resetScroll: true });
+  });
+}
+
+const tabs = [...document.querySelectorAll('[data-tab]')];
+function selectTab(button) {
+  tab = button.dataset.tab;
+  tabs.forEach(choice => {
+    choice.setAttribute('aria-selected', String(choice === button));
+    choice.tabIndex = choice === button ? 0 : -1;
+  });
+  render({ resetScroll: true });
+}
+
+for (const button of tabs) {
+  button.addEventListener('click', () => selectTab(button));
+  button.addEventListener('keydown', event => {
+    if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+    event.preventDefault();
+    const target = event.key === 'Home' ? tabs[0] : event.key === 'End' ? tabs.at(-1) :
+      tabs.find(choice => choice !== button);
+    selectTab(target);
+    target.focus();
+  });
+}
+
+specimen.addEventListener('change', () => {
+  changeGallery(specimen.value);
+  render({ resetScroll: true });
+});
+document.getElementById('slow').addEventListener('change', event => { serverModes.slow = event.target.checked; });
+document.getElementById('fault').addEventListener('change', event => { serverModes.fault = event.target.value; });
+document.getElementById('check-health').addEventListener('click', async event => {
+  const button = event.currentTarget;
+  const output = document.getElementById('health');
+  button.disabled = true;
+  output.textContent = '서버 상태 확인 중…';
+  try {
+    output.textContent = JSON.stringify(await simulate('health'));
+  } catch (error) {
+    output.textContent = (MESSAGES[error.message] || MESSAGES.server)[0];
+  } finally {
+    button.disabled = false;
+  }
+});
+
+changeGallery(specimen.value);
+render();
+</script>
+</body>
+</html>
